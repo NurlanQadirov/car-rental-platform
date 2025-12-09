@@ -1,15 +1,15 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Brands from "./components/Brands"; // <--- YENİ (Hero-dan sonra)
+import Brands from "./components/Brands"; 
 import HowItWorks from "./components/HowItWorks";
 import PopularCars from "./components/PopularCars";
-import VideoBanner from "./components/VideoBanner"; // <--- YENİ (Kataloqdan sonra)
+import VideoBanner from "./components/VideoBanner"; 
 import Features from "./components/Features";
 import Testimonials from "./components/Testimonials";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import SearchFilter from "./components/SearchFilter";
-import BlogPreview from "./components/BlogPreview"; // <--- 2. İMPORT
+import BlogPreview from "./components/BlogPreview";
 
 export default function Home() {
   return (
@@ -18,14 +18,14 @@ export default function Home() {
       
       <Hero />
      
-      <Brands />          {/* 1. BRENDLƏR ZOLAĞI */}
+      <Brands />         
       
       <HowItWorks />
        <SearchFilter />
       <PopularCars />
       
-      <VideoBanner />     {/* 2. PARALLAX VİDEO BANNER */}
-      
+      <VideoBanner />    
+
       <Features />
       <Testimonials />
       <BlogPreview />
