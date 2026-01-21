@@ -1,6 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Car Rental Platform
 
-## Getting Started
+A modern and fully responsive car rental application built with **Next.js 14**, **TypeScript**, and **Tailwind CSS**. This platform provides a seamless user experience for browsing, filtering, and booking vehicles.
+
+## 🌟 Features
+
+- **Advanced Search & Filter:** Users can filter cars by type, price, and brand.
+- **Dynamic Car Details:** Individual pages for each vehicle using Next.js dynamic routing.
+- **Modern UI/UX:** Fully responsive design with smooth animations and transitions.
+- **Blog Section:** Integrated blog module for latest news and updates.
+- **Interactive Components:** Includes Testimonials, FAQ, and Video Banners.
+- **Mock Data Handling:** Utilizes structured data (`data.ts`) to simulate backend responses for a fast demo experience.
+
+## 🛠️ Tech Stack
+
+- **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** React Icons / Lucide React
+- **Deployment:** Vercel
+
+## 🚀 Getting Started
 
 First, run the development server:
 
@@ -8,29 +27,15 @@ First, run the development server:
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+├── app/
+│   ├── cars/          # Car listing and details pages
+│   ├── components/    # Reusable UI components (Hero, Navbar, etc.)
+│   ├── data.ts        # Mock data for cars and content
+│   └── layout.tsx     # Root layout structure
+├── public/            # Static assets (images, icons)
+└── tailwind.config.ts # Tailwind configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Check out the live version here: https://rent-car-demo.vercel.app/az
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed & Developed by Nurlan Qadirov

@@ -1,0 +1,333 @@
+{
+ "navbar": {
+    "home": "Home",
+    "cars": "Cars",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "about": "About Us",
+    "cta_btn": "Order Now"
+  },
+  "hero": {
+    "subtitle": "RentACar Baku",
+    "title_part1": "THE ART OF",
+    "title_part2": "PERFORMANCE",
+    "desc": "Power, comfort, and status. Drive your dream car now to make a mark on the streets of Baku.",
+    "button": "View Catalog"
+  },
+  "how_it_works": {
+    "subtitle": "Simple Process",
+    "title": "HOW IT WORKS",
+    "step1_title": "Choose Car",
+    "step1_desc": "Select a premium car from our extensive catalog that suits your taste.",
+    "step2_title": "Confirm Order",
+    "step2_desc": "Finalize your order instantly via WhatsApp or directly on the site.",
+    "step3_title": "Enjoy the Ride",
+    "step3_desc": "We bring the car to your door. Take the key and hit the road."
+  },
+  "search": {
+    "title": "Quick Search",
+    "brand": "Brand",
+    "all_brands": "All Brands",
+    "category": "Category",
+    "all_categories": "All",
+    "budget": "Budget (Daily)",
+    "any_budget": "Any",
+    "btn": "Search"
+  },
+  "popular_cars": {
+    "subtitle": "Showroom",
+    "title_part1": "EXCLUSIVE",
+    "title_part2": "FLEET",
+    "view_all": "View All Cars",
+    "per_day": "per day"
+  },
+  "video_banner": {
+    "title_part1": "IGNITE",
+    "title_part2": "YOUR SENSES",
+    "desc": "Speed, comfort, and elegance combined. Discover Baku's best views with our cars."
+  },
+  "features": {
+    "subtitle": "Premium Services",
+    "title_part1": "PERFECT",
+    "title_part2": "YOUR JOURNEY",
+    "f1_title": "Full Casco Insurance",
+    "f1_desc": "No risks involved. Our cars come with a full insurance package.",
+    "f2_title": "VIP Delivery",
+    "f2_desc": "Meet and greet at the airport or your hotel doorstep.",
+    "f3_title": "24/7 Concierge",
+    "f3_desc": "Your personal manager is just a call away, even in the middle of the night.",
+    "f4_title": "Crystal Clean",
+    "f4_desc": "Professional detailing and disinfection before every rental.",
+    "read_more": "Read More",
+    "banner_title": "No Deposit & No Papers?",
+    "banner_desc": "Special privileges package for corporate clients.",
+    "banner_btn": "View Package"
+  },
+  "testimonials": {
+    "subtitle": "Client Stories",
+    "title_part1": "TRUSTED",
+    "title_part2": "PARTNER"
+  },
+  "blog": {
+    "subtitle": "Latest News",
+    "title": "RECENT ARTICLES",
+    "read_all": "Read All"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "desc": "If you don't find your question here, write to us."
+  },
+  "footer": {
+    "desc": "Baku's most exclusive car fleet. Turn your journey into an unforgettable experience.",
+    "company": "Company",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "terms": "Terms & Conditions",
+    "write_us": "Write to us"
+  },
+  "testimonials": {
+    "subtitle": "Client Stories",
+    "title_part1": "TRUSTED",
+    "title_part2": "PARTNER",
+    "items": [
+      {
+        "name": "Orkhan Mammadov",
+        "role": "CEO",
+        "text": "The G-Wagon order was delivered right on time. The service level is the best I've seen in Baku."
+      },
+      {
+        "name": "Leyla Aliyeva",
+        "role": "Architect",
+        "text": "The Porsche 911 was my dream car. Cleanliness and condition were ideal. Thanks!"
+      },
+      {
+        "name": "Farid Hasanov",
+        "role": "Bank Manager",
+        "text": "Documentation took only 10 minutes. No deposit requirement is a huge advantage."
+      },
+      {
+        "name": "Murad Valiyev",
+        "role": "Hotel Manager",
+        "text": "I ordered an S-Class for my guests. The driver was very professional."
+      },
+      {
+        "name": "Aysel Karimova",
+        "role": "Tourist",
+        "text": "They met me at the airport and handed over the car. Very convenient service."
+      }
+    ]
+  },
+  "blog": {
+    "subtitle": "Latest News",
+    "title": "RECENT ARTICLES",
+    "read_all": "Read All",
+    "items": [
+      {
+        "title": "Car Rental in Baku: What to Look For?",
+        "date": "January 12, 2025",
+        "category": "Tips"
+      },
+      {
+        "title": "Trip to Gabala and Shahdag in Winter",
+        "date": "February 08, 2025",
+        "category": "Travel"
+      },
+      {
+        "title": "Rolls-Royce Cullinan: The New Peak of Luxury",
+        "date": "March 15, 2025",
+        "category": "Cars"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "desc": "If you don't find your question here, write to us.",
+    "items": [
+      { "question": "What documents are required for rental?", "answer": "Just an ID card and a driving license are sufficient. Passport is required for foreign citizens." },
+      { "question": "How much is the deposit?", "answer": "We do not require a deposit for most cars. A symbolic block may apply only for Premium class cars." },
+      { "question": "Can I return the car at a different location?", "answer": "Yes, we have a 'One Way' service. You can pick it up in Baku and drop it off in Gabala or at the airport." },
+      { "question": "What does the insurance cover?", "answer": "All our cars have full CASCO insurance. In case of an accident (if the driver is not drunk), all costs are covered by insurance." }
+    ]
+  },
+  "popular_cars": {
+    "subtitle": "Showroom",
+    "title_part1": "EXCLUSIVE",
+    "title_part2": "FLEET",
+    "view_all": "View All Cars",
+    "per_day": "per day",
+    "rent_btn": "Rent",
+    "items": [
+      {
+        "id": 1,
+        "name": "Lamborghini Urus",
+        "brand": "Lamborghini",
+        "price": 800,
+        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "305 km/h", "power": "650 hp", "seats": "4" }
+      },
+      {
+        "id": 2,
+        "name": "Mercedes G63 AMG",
+        "brand": "Mercedes",
+        "price": 600,
+        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
+        "specs": { "speed": "220 km/h", "power": "585 hp", "seats": "5" }
+      },
+      {
+        "id": 3,
+        "name": "Rolls Royce Cullinan",
+        "brand": "Rolls Royce",
+        "price": 1200,
+        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "250 km/h", "power": "563 hp", "seats": "4" }
+      },
+      {
+        "id": 4,
+        "name": "Porsche 911 Turbo S",
+        "brand": "Porsche",
+        "price": 900,
+        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "330 km/h", "power": "640 hp", "seats": "2" }
+      }
+    ]
+  },
+  "testimonials": {
+    "subtitle": "Client Stories",
+    "title_part1": "TRUSTED",
+    "title_part2": "PARTNER",
+    "items": [
+      {
+        "name": "Orkhan Mammadov",
+        "role": "CEO",
+        "text": "The G-Wagon order was delivered right on time. The service level is the best I've seen in Baku."
+      },
+      {
+        "name": "Leyla Aliyeva",
+        "role": "Architect",
+        "text": "The Porsche 911 was my dream car. Cleanliness and condition were ideal. Thanks!"
+      },
+      {
+        "name": "Farid Hasanov",
+        "role": "Bank Manager",
+        "text": "Documentation took only 10 minutes. No deposit requirement is a huge advantage."
+      },
+      {
+        "name": "Murad Valiyev",
+        "role": "Hotel Manager",
+        "text": "I ordered an S-Class for my guests. The driver was very professional."
+      },
+      {
+        "name": "Aysel Karimova",
+        "role": "Tourist",
+        "text": "They met me at the airport and handed over the car. Very convenient service."
+      }
+    ]
+  },
+  "blog": {
+    "subtitle": "Latest News",
+    "title": "RECENT ARTICLES",
+    "read_all": "Read All",
+    "items": [
+      {
+        "title": "Car Rental in Baku: What to Look For?",
+        "date": "January 12, 2025",
+        "category": "Tips"
+      },
+      {
+        "title": "Trip to Gabala and Shahdag in Winter",
+        "date": "February 08, 2025",
+        "category": "Travel"
+      },
+      {
+        "title": "Rolls-Royce Cullinan: The New Peak of Luxury",
+        "date": "March 15, 2025",
+        "category": "Cars"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "desc": "If you don't find your question here, write to us.",
+    "items": [
+      { "question": "What documents are required for rental?", "answer": "Just an ID card and a driving license are sufficient. Passport is required for foreign citizens." },
+      { "question": "How much is the deposit?", "answer": "We do not require a deposit for most cars. A symbolic block may apply only for Premium class cars." },
+      { "question": "Can I return the car at a different location?", "answer": "Yes, we have a 'One Way' service. You can pick it up in Baku and drop it off in Gabala or at the airport." },
+      { "question": "What does the insurance cover?", "answer": "All our cars have full CASCO insurance. In case of an accident (if the driver is not drunk), all costs are covered by insurance." }
+    ]
+  },
+  "cars_page": {
+    "title": "Our Fleet",
+    "desc": "Baku's largest premium car collection.",
+    "all": "All",
+    "per_day": "day",
+    "rent_btn": "Rent Now",
+    "not_found": "No cars found matching your search.",
+    "reset_btn": "Clear Filters",
+    "descriptions": {
+      "1": "Symbol of power and status. Be the king of the road.",
+      "2": "For adrenaline lovers. 0 to 100 in just 2.7 seconds.",
+      "3": "Suit up for business, race on the track.",
+      "4": "The world's fastest SUV. Italian design and raw power.",
+      "5": "The pinnacle of comfort. Silent, soft, and majestic.",
+      "6": "British aristocracy meets sporting spirit.",
+      "7": "Classic and modern. Perfect for city and off-road.",
+      "8": "The ultimate point of technology and comfort.",
+      "9": "True Italian passion. Racetrack feelings on the road."
+    }
+  },
+  "contact_page": {
+    "title": "Contact Us",
+    "subtitle": "Have questions? Write to us or call.",
+    "address_title": "Address",
+    "address": "Port Baku Towers, Neftchilar Ave 153",
+    "phone_title": "Phone",
+    "email_title": "Email",
+    "work_hours_title": "Working Hours",
+    "work_hours": "Daily: 09:00 - 22:00",
+    "form_name": "Your Name",
+    "form_phone": "Your Phone Number",
+    "form_message": "Your Message",
+    "form_btn": "Send"
+  },
+  "about_page": {
+    "title": "About Us",
+    "subtitle": "Premium service and reliable partnership",
+    "desc1": "As RentCarBaku, we have been providing premium car rental services in Baku for over 5 years. Our mission is to provide our customers not just with a car, but with an unforgettable experience.",
+    "desc2": "Our fleet includes the latest models from world brands such as Rolls-Royce, Lamborghini, Ferrari, Porsche. All our cars have passed full technical inspection and are insured.",
+    "stat1": "Years of Experience",
+    "stat2": "Happy Customers",
+    "stat3": "Premium Cars"
+  },
+  "terms_page": {
+    "title": "Rental Terms & Conditions",
+    "sec1_title": "1. Driver Requirements",
+    "sec1_li1": "Minimum driver age must be 24.",
+    "sec1_li2": "Minimum 2 years of driving experience is required.",
+    "sec1_li3": "A valid driver's license and ID card (or passport) must be presented.",
+    "sec2_title": "2. Payment & Deposit",
+    "sec2_desc": "Payment is made via cash or credit card upon vehicle delivery.",
+    "sec2_li1": "A deposit of 500₼ - 2000₼ may be required for premium class cars.",
+    "sec2_li2": "No deposit is required for economy class models.",
+    "sec2_li3": "The car is delivered clean and with a full tank, and must be returned in the same condition.",
+    "sec3_title": "3. Insurance (CASCO)",
+    "sec3_desc": "All our cars are fully covered by CASCO and Compulsory Insurance. Insurance is NOT valid if:",
+    "sec3_li1": "The driver is under the influence of alcohol or drugs.",
+    "sec3_li2": "The car is driven by a person not listed in the contract.",
+    "sec3_li3": "Police are not called to the accident scene (Form 4 is not provided).",
+    "sec4_title": "4. Mileage Limit",
+    "sec4_desc": "The daily mileage limit is 250 km. If the limit is exceeded, an additional fee (1₼ - 5₼ per km depending on the model) applies. No limit applies for long-term rentals (3+ days)."
+  },
+  "car_details": {
+    "back": "Go Back",
+    "speed": "0-100 km/h",
+    "fuel": "Fuel",
+    "engine": "Engine",
+    "year": "Year",
+    "daily_price": "Daily Price",
+    "available": "Available",
+    "no_deposit": "No Deposit",
+    "order_whatsapp": "Order via WhatsApp",
+    "order_desc": "Just click the button to order, our manager will respond."
+  }
+}

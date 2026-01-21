@@ -1,0 +1,279 @@
+{
+  "navbar": {
+    "home": "Ana Səhifə",
+    "cars": "Avtomobillər",
+    "services": "Xidmətlər",
+    "blog": "Bloq",
+    "contact": "Əlaqə",
+    "about": "Haqqımızda",
+    "cta_btn": "Sifariş Et"  
+  },
+  "hero": {
+    "subtitle": "RentACar Baku",
+    "title_part1": "PERFORMANS",
+    "title_part2": "SƏNƏTİ",
+    "desc": "Güc, komfort və status. Bakı küçələrində iz qoymaq üçün xəyallarınızdakı avtomobili indi idarə edin.",
+    "button": "Kataloqa Bax"
+  },
+  "how_it_works": {
+    "subtitle": "Sadə Proses",
+    "title": "KİRAYƏ NECƏ İŞLƏYİR?",
+    "step1_title": "Avtomobili Seç",
+    "step1_desc": "Geniş kataloqumuzdan zövqünüzə uyğun premium avtomobili bəyənin.",
+    "step2_title": "Sifarişi Təsdiqlə",
+    "step2_desc": "WhatsApp vasitəsilə və ya saytdan dərhal sifarişinizi rəsmiləşdirin.",
+    "step3_title": "Sürüşdən Zövq Al",
+    "step3_desc": "Avtomobili qapınıza qədər gətiririk. Açarı götürün və yola çıxın."
+  },
+  "search": {
+    "title": "Sürətli Axtarış",
+    "brand": "Marka",
+    "all_brands": "Bütün Markalar",
+    "category": "Kateqoriya",
+    "all_categories": "Hamısı",
+    "budget": "Büdcə (Günlük)",
+    "any_budget": "Fərq etməz",
+    "btn": "Axtar"
+  },
+  "popular_cars": {
+    "subtitle": "Showroom",
+    "title_part1": "EXCLUSIVE",
+    "title_part2": "FLEET",
+    "view_all": "Bütün Avtomobillər",
+    "per_day": "günlük"
+  },
+  "video_banner": {
+    "title_part1": "HİSSLƏRİNİZİ",
+    "title_part2": "HƏRƏKƏTƏ GƏTİRİN",
+    "desc": "Sürət, komfort və zəriflik bir arada. Bakının ən gözəl mənzərələrini bizim avtomobillərlə kəşf edin."
+  },
+  "features": {
+    "subtitle": "Premium Services",
+    "title_part1": "SƏYAHƏTİNİZİ",
+    "title_part2": "MÜKƏMMƏLLƏŞDİRİN",
+    "f1_title": "Tam Kasko Sığorta",
+    "f1_desc": "Heç bir risk yoxdur. Avtomobillərimiz tam paket sığorta ilə təqdim olunur.",
+    "f2_title": "VIP Çatdırılma",
+    "f2_desc": "Hava limanında və ya otelinizin qapısında qarşılanma.",
+    "f3_title": "24/7 Konsyerj",
+    "f3_desc": "Gecənin bir yarısı olsa belə, şəxsi meneceriniz bir zəng qədər uzaqdadır.",
+    "f4_title": "Kristal Təmizlik",
+    "f4_desc": "Hər kirayədən əvvəl peşəkar deteylinq və dezinfeksiya olunur.",
+    "read_more": "Ətraflı",
+    "banner_title": "Depozitsiz & Sənədsiz?",
+    "banner_desc": "Korporativ müştərilər üçün xüsusi imtiyazlar paketi.",
+    "banner_btn": "Paketi İncələ"
+  },
+  "testimonials": {
+    "subtitle": "Client Stories",
+    "title_part1": "ETİBARLI",
+    "title_part2": "TƏRƏFDAŞ"
+  },
+  "blog": {
+    "subtitle": "Yeniliklər",
+    "title": "SON MƏQALƏLƏR",
+    "read_all": "Hamısını Oxu"
+  },
+  "faq": {
+    "title": "Tez-tez Verilən Suallar",
+    "desc": "Sizi maraqlandıran sual burada yoxdursa, bizə yazın."
+  },
+  "footer": {
+    "desc": "Bakının ən eksklüziv avtomobil parkı. Səyahətinizi unudulmaz təcrübəyə çevirin.",
+    "company": "Şirkət",
+    "contact": "Əlaqə",
+    "rights": "Bütün hüquqlar qorunur.",
+    "terms": "Qaydalar & Şərtlər",
+    "write_us": "Bizə yazın"
+  },
+  
+  "testimonials": {
+    "subtitle": "Müştəri Rəyləri",
+    "title_part1": "ETİBARLI",
+    "title_part2": "TƏRƏFDAŞ",
+    "items": [
+      {
+        "name": "Orxan Məmmədov",
+        "role": "CEO",
+        "text": "G-Wagon sifarişi tam vaxtında çatdırıldı. Xidmət səviyyəsi Bakıda gördüyüm ən yaxşısıdır."
+      },
+      {
+        "name": "Leyla Əliyeva",
+        "role": "Memar",
+        "text": "Porsche 911 xəyallarımın maşını idi. Təmizlik və vəziyyəti ideal idi. Təşəkkürlər!"
+      },
+      {
+        "name": "Fərid Həsənov",
+        "role": "Bank Meneceri",
+        "text": "Sənədləşmə cəmi 10 dəqiqə çəkdi. Depozitsiz verilməsi böyük üstünlükdür."
+      },
+      {
+        "name": "Murad Vəliyev",
+        "role": "Otel İdarəçisi",
+        "text": "Qonaqlarım üçün S-Class sifariş etdim. Sürücü çox peşəkar idi."
+      },
+      {
+        "name": "Aysel Kərimova",
+        "role": "Turist",
+        "text": "Hava limanında qarşıladılar, maşını təhvil verdilər. Çox rahat servisdir."
+      }
+    ]
+  },
+  "blog": {
+    "subtitle": "Yeniliklər",
+    "title": "SON MƏQALƏLƏR",
+    "read_all": "Hamısını Oxu",
+    "items": [
+      {
+        "title": "Bakıda Avtomobil İcarəsi: Nələrə Diqqət Etməli?",
+        "date": "12 Yanvar, 2025",
+        "category": "Məsləhət"
+      },
+      {
+        "title": "Qış Aylarında Qəbələ və Şahdağ Səfəri",
+        "date": "08 Fevral, 2025",
+        "category": "Səyahət"
+      },
+      {
+        "title": "Rolls-Royce Cullinan: Lüksün Yeni Zirvəsi",
+        "date": "15 Mart, 2025",
+        "category": "Avtomobillər"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Tez-tez Verilən Suallar",
+    "desc": "Sizi maraqlandıran sual burada yoxdursa, bizə yazın.",
+    "items": [
+      { "question": "İcarə üçün hansı sənədlər lazımdır?", "answer": "Sadəcə şəxsiyyət vəsiqəsi və sürücülük vəsiqəsi kifayətdir. Xarici vətəndaşlar üçün pasport tələb olunur." },
+      { "question": "Depozit məbləği nə qədərdir?", "answer": "Bizim şirkətdə əksər avtomobillər üçün depozit tələb olunmur. Yalnız Premium sinif avtomobillər üçün simvolik bloklama ola bilər." },
+      { "question": "Avtomobili başqa yerdə təhvil verə bilərəm?", "answer": "Bəli, 'One Way' xidmətimiz mövcuddur. Bakıda götürüb, Qəbələdə və ya hava limanında təhvil verə bilərsiniz." },
+      { "question": "Sığorta nələri qarşılayır?", "answer": "Bütün avtomobillərimiz tam KASKO sığortalıdır. Qəza zamanı (sürücü sərxoş deyilsə) bütün xərclər sığorta tərəfindən qarşılanır." }
+    ]
+  },
+  "popular_cars": {
+    "subtitle": "Showroom",
+    "title_part1": "EXCLUSIVE",
+    "title_part2": "FLEET",
+    "view_all": "Bütün Avtomobillər",
+    "per_day": "günlük",
+    "rent_btn": "Kirayələ",
+    "items": [
+      {
+        "id": 1,
+        "name": "Lamborghini Urus",
+        "brand": "Lamborghini",
+        "price": 800,
+        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "305 km/h", "power": "650 at", "seats": "4" }
+      },
+      {
+        "id": 2,
+        "name": "Mercedes G63 AMG",
+        "brand": "Mercedes",
+        "price": 600,
+        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
+        "specs": { "speed": "220 km/h", "power": "585 at", "seats": "5" }
+      },
+      {
+        "id": 3,
+        "name": "Rolls Royce Cullinan",
+        "brand": "Rolls Royce",
+        "price": 1200,
+        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "250 km/h", "power": "563 at", "seats": "4" }
+      },
+      {
+        "id": 4,
+        "name": "Porsche 911 Turbo S",
+        "brand": "Porsche",
+        "price": 900,
+        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
+        "specs": { "speed": "330 km/h", "power": "640 at", "seats": "2" }
+      }
+    ]
+  },
+ "cars_page": {
+    "title": "Avtoparkımız",
+    "desc": "Bakının ən geniş premium avtomobil kolleksiyası.",
+    "all": "Hamısı",
+    "per_day": "gün",
+    "rent_btn": "Sifariş Et",
+    "not_found": "Axtarışa uyğun avtomobil tapılmadı.",
+    "reset_btn": "Filtrləri təmizlə",
+    "descriptions": {
+      "1": "Güc və statusun simvolu. Bu G-Wagon ilə yolların kralı siz olacaqsınız.",
+      "2": "Adrenalin həvəskarları üçün. 0-dan 100-ə cəmi 2.7 saniyə.",
+      "3": "Biznes görüşünə kostyumla, trasda isə yarışçı kimi.",
+      "4": "Dünyanın ən sürətli SUV-u. İtalyan dizaynı və vəhşi güc.",
+      "5": "Komfortun zirvəsi. Səssiz, yumşaq və əzəmətli.",
+      "6": "Britaniya aristokratiyası və idman ruhu.",
+      "7": "Klassik və modern. Şəhər və yolsuzluq üçün ideal.",
+      "8": "Texnologiya və rahatlığın ən son nöqtəsi.",
+      "9": "Əsl italyan ehtirası. Yarış trekindəki hisslər."
+    }
+  },
+  "car_details": {
+    "back": "Geri Qayıt",
+    "speed": "0-100 km/s",
+    "fuel": "Yanacaq",
+    "engine": "Mühərrik",
+    "year": "Buraxılış",
+    "daily_price": "Günlük İcarə Haqqı",
+    "available": "Mövcuddur",
+    "no_deposit": "Depozit yoxdur",
+    "order_whatsapp": "WhatsApp İlə Sifariş Et",
+    "order_desc": "Sifariş üçün sadəcə düyməyə basın, menecer cavab verəcək."
+  },
+  "cars_page": {
+    "title": "Avtoparkımız",
+    "desc": "Bakının ən geniş premium avtomobil kolleksiyası.",
+    "all": "Hamısı",
+    "per_day": "gün",
+    "rent_btn": "Sifariş Et",
+    "not_found": "Axtarışa uyğun avtomobil tapılmadı.",
+    "reset_btn": "Filtrləri təmizlə"
+  },
+  "contact_page": {
+    "title": "Bizimlə Əlaqə",
+    "subtitle": "Suallarınız var? Bizə yazın və ya zəng edin.",
+    "address_title": "Ünvan",
+    "address": "Port Baku Towers, Neftçilər pr. 153",
+    "phone_title": "Telefon",
+    "email_title": "E-poçt",
+    "work_hours_title": "İş Saatları",
+    "work_hours": "Hər gün: 09:00 - 22:00",
+    "form_name": "Adınız",
+    "form_phone": "Əlaqə nömrəniz",
+    "form_message": "Mesajınız",
+    "form_btn": "Göndər"
+  },
+  "about_page": {
+    "title": "Haqqımızda",
+    "subtitle": "Premium xidmət və etibarlı tərəfdaşlıq",
+    "desc1": "RentCarBaku olaraq 5 ildən artıqdır ki, Bakı şəhərində premium avtomobil icarəsi xidməti göstəririk. Bizim missiyamız müştərilərimizə sadəcə avtomobil yox, unudulmaz bir təcrübə bəxş etməkdir.",
+    "desc2": "Avtoparkımızda Rolls-Royce, Lamborghini, Ferrari, Porsche kimi dünya brendlərinin ən son modelləri yer alır. Bütün avtomobillərimiz tam texniki baxışdan keçmiş və sığortalanmışdır.",
+    "stat1": "İllik Təcrübə",
+    "stat2": "Məmnun Müştəri",
+    "stat3": "Premium Avtomobil"
+  },
+  "terms_page": {
+    "title": "İcarə Şərtləri və Qaydalar",
+    "sec1_title": "1. Sürücü Tələbləri",
+    "sec1_li1": "Sürücünün yaşı minimum 24 olmalıdır.",
+    "sec1_li2": "Minimum 2 il sürücülük təcrübəsi tələb olunur.",
+    "sec1_li3": "Etibarlı sürücülük vəsiqəsi və şəxsiyyət vəsiqəsi (və ya xarici pasport) təqdim edilməlidir.",
+    "sec2_title": "2. Ödəniş və Depozit",
+    "sec2_desc": "Ödəniş avtomobil təhvil verilərkən nağd və ya bank kartı vasitəsilə həyata keçirilir.",
+    "sec2_li1": "Premium sinif avtomobillər üçün 500₼ - 2000₼ arası depozit tələb oluna bilər.",
+    "sec2_li2": "İqtisadi sinif modellər üçün depozit tələb olunmur.",
+    "sec2_li3": "Avtomobil təmiz və dolu çən ilə təhvil verilir, eyni qaydada geri qaytarılmalıdır.",
+    "sec3_title": "3. Sığorta (KASKO)",
+    "sec3_desc": "Bütün avtomobillərimiz tam KASKO və İcbari sığorta paketlərinə daxildir. Sığorta aşağıdakı hallarda keçərli deyil:",
+    "sec3_li1": "Sürücü spirtli və ya narkotik vasitə qəbul edibsə.",
+    "sec3_li2": "Avtomobili müqavilədə adı olmayan şəxs idarə edibsə.",
+    "sec3_li3": "Qəza yerindən polis çağırılmayıbsa (Forma 4 təqdim edilməyibsə).",
+    "sec4_title": "4. Yürüş Məhdudiyyəti",
+    "sec4_desc": "Gündəlik yürüş limiti 250 km-dir. Limit aşıldığı təqdirdə hər km üçün əlavə ödəniş (modelə görə 1₼ - 5₼) hesablanır. Uzunmüddətli icarələrdə (3 gün+) limit tətbiq olunmur."
+  }
+}

@@ -1,93 +1,100 @@
 "use client";
+import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
-import { motion } from "framer-motion";
+import { blogs } from "@/app/data"; 
 
-// Blog datası (Sadəlik üçün bura əlavə edirik, real layihədə data.ts-dən gəlməlidir)
-const recentPosts = [
-  {
-    id: 1,
-    title: "Bakıda Avtomobil İcarəsi: Nələrə Diqqət Etməli?",
-    date: "12 Yanvar, 2025",
-    category: "Məsləhət",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    id: 2,
-    title: "Qış Aylarında Qəbələ və Şahdağ Səfəri",
-    date: "08 Fevral, 2025",
-    category: "Səyahət",
-    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    id: 3,
-    title: "Rolls-Royce Cullinan: Lüksün Yeni Zirvəsi",
-    date: "15 Mart, 2025",
-    category: "Avtomobillər",
-    image: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop"
-  }
-];
+interface BlogPreviewProps {
+  dict: any;
+  lang?: string;
+}
 
-export default function BlogPreview() {
+export default function BlogPreview({ dict, lang = "az" }: BlogPreviewProps) {
+ 
+  const recentBlogs = blogs.slice(0, 3);
+
   return (
-    <section className="py-24 bg-[#020202]">
-      <div className="container mx-auto px-4">
-        
-        <div className="flex justify-between items-end mb-12">
-          <div>
-            <span className="text-primary text-sm font-medium tracking-[0.3em] uppercase">
-              Yeniliklər
+    <section className="py-24 bg-[#020202] relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="text-primary text-sm font-bold tracking-[0.3em] uppercase mb-4 block">
+              {dict.subtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mt-3">
-              SON MƏQALƏLƏR
+            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+              {dict.title}
             </h2>
-          </div>
-          <Link href="/blog" className="hidden md:flex items-center gap-2 text-white hover:text-primary transition-colors border-b border-white/20 pb-1 hover:border-primary">
-            Hamısını Oxu <ArrowRight size={18} />
-          </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            {/* Hamısını Oxu Düyməsi */}
+            <Link 
+              href={`/${lang}/blog`}
+              className="group flex items-center gap-3 text-white hover:text-primary transition-colors pb-2 border-b border-white/10 hover:border-primary"
+            >
+              <span className="text-sm font-bold uppercase tracking-wider">{dict.read_all}</span>
+              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {recentPosts.map((post, i) => (
+          {recentBlogs.map((blog, index) => (
             <motion.div
-              key={post.id}
-              initial={{ opacity: 0, y: 20 }}
+              key={blog.id}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
               className="group cursor-pointer"
             >
-              <Link href="/blog">
-                <div className="relative h-60 rounded-3xl overflow-hidden mb-6 border border-white/10">
-                  <div className="absolute top-4 left-4 z-10 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider">
-                    {post.category}
-                  </div>
-                  <img 
-                    src={post.image} 
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              <Link href={`/${lang}/blog/${blog.id}`} className="block h-full">
+                {/* Şəkil Hissəsi */}
+                <div className="relative h-[300px] mb-6 rounded-2xl overflow-hidden border border-white/10">
+                  <Image
+                    src={blog.image}
+                    alt={blog.title[lang as keyof typeof blog.title]}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  {/* Qara overlay */}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
+                  {/* Qaranlıqlaşdırma effekti */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                  
+                  {/* Kateqoriya */}
+                  <div className="absolute top-4 left-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      {blog.category[lang as keyof typeof blog.category]}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs text-gray-500 mb-3 uppercase tracking-wider">
-                  <Calendar size={14} className="text-primary" /> {post.date}
+                {/* Mətn Hissəsi */}
+                <div className="flex items-center gap-3 text-gray-500 text-sm mb-4">
+                  <Calendar size={16} className="text-primary" />
+                  <span>{blog.date[lang as keyof typeof blog.date]}</span>
                 </div>
-                
-                <h3 className="text-xl font-bold text-white leading-snug group-hover:text-primary transition-colors">
-                  {post.title}
+
+                <h3 className="text-2xl font-bold text-white mb-4 leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                  {blog.title[lang as keyof typeof blog.title]}
                 </h3>
+
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-gray-400 group-hover:text-white transition-colors">
+                  {lang === "az" ? "Ətraflı oxu" : lang === "en" ? "Read more" : "Читать далее"} 
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </span>
               </Link>
             </motion.div>
           ))}
         </div>
-
-        <div className="mt-8 text-center md:hidden">
-           <Link href="/blog" className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors border-b border-white/20 pb-1">
-            Hamısını Oxu <ArrowRight size={18} />
-          </Link>
-        </div>
-
       </div>
     </section>
   );

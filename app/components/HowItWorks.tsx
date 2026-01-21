@@ -2,35 +2,49 @@
 import { Search, CalendarCheck, CarFront } from "lucide-react";
 import { motion } from "framer-motion";
 
-const steps = [
-  {
-    icon: Search,
-    title: "Avtomobili Seç",
-    desc: "Geniş kataloqumuzdan zövqünüzə uyğun premium avtomobili bəyənin.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Sifarişi Təsdiqlə",
-    desc: "WhatsApp vasitəsilə və ya saytdan dərhal sifarişinizi rəsmiləşdirin.",
-  },
-  {
-    icon: CarFront,
-    title: "Sürüşdən Zövq Al",
-    desc: "Avtomobili qapınıza qədər gətiririk. Açarı götürün və yola çıxın.",
-  },
-];
 
-export default function HowItWorks() {
+interface HowItWorksProps {
+  dict: {
+    subtitle: string;
+    title: string;
+    step1_title: string;
+    step1_desc: string;
+    step2_title: string;
+    step2_desc: string;
+    step3_title: string;
+    step3_desc: string;
+  };
+}
+
+export default function HowItWorks({ dict }: HowItWorksProps) {
+
+  const steps = [
+    {
+      icon: Search,
+      title: dict.step1_title,
+      desc: dict.step1_desc,
+    },
+    {
+      icon: CalendarCheck,
+      title: dict.step2_title,
+      desc: dict.step2_desc,
+    },
+    {
+      icon: CarFront,
+      title: dict.step3_title,
+      desc: dict.step3_desc,
+    },
+  ];
+
   return (
     <section className="py-24 bg-[#020202]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <span className="text-gray-500 text-sm uppercase tracking-widest">Sadə Proses</span>
-          <h2 className="text-3xl font-bold text-white mt-2">KİRAYƏ NECƏ İŞLƏYİR?</h2>
+          <span className="text-gray-500 text-sm uppercase tracking-widest">{dict.subtitle}</span>
+          <h2 className="text-3xl font-bold text-white mt-2">{dict.title}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {/* Bağlayıcı Xətt (Yalnız Desktopda) */}
           <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-[1px] bg-gradient-to-r from-transparent via-gray-800 to-transparent border-t border-dashed border-gray-700" />
 
           {steps.map((step, i) => (

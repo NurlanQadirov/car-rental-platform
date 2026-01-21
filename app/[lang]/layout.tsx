@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
-import SmoothScroll from "./components/SmoothScroll"; // <--- 1. İMPORT ET
 
-const inter = Inter({ subsets: ["latin"] });
+import "@/app/globals.css"; 
+import SmoothScroll from "@/app/components/SmoothScroll";
+
+const inter = Inter({ 
+  subsets: ["latin"],
+  display: 'swap', 
+});
 
 export const metadata: Metadata = {
   title: "RentCarBaku",
@@ -18,8 +22,9 @@ export default function RootLayout({
   return (
     <html lang="az">
       <body className={inter.className}>
-        <SmoothScroll /> 
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -1,118 +1,114 @@
 "use client";
 import { motion } from "framer-motion";
-import { Fuel, Gauge, Zap, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { cars } from "../data"; // <--- BAX BURADA MƏLUMATI ÇƏKİRİK
+import { ArrowRight, Gauge, Zap, Armchair } from "lucide-react";
+import { cars } from "@/app/data";
 
-export default function PopularCars() {
+interface PopularCarsProps {
+  dict: any;
+  lang: string;
+}
+
+export default function PopularCars({ dict, lang }: PopularCarsProps) {
+  
+  const popularCars = cars.slice(0, 4);
+
   return (
-    <section className="pt-12 pb-32 bg-[#020202] relative overflow-hidden">
-      
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-          <div>
-            <motion.span 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              className="text-primary text-sm font-medium tracking-[0.3em] uppercase"
+    <section className="py-24 bg-[#020202]">
+      <div className="container mx-auto px-4">
+        {/* Başlıq Hissəsi */}
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="text-primary text-sm font-bold tracking-[0.3em] uppercase mb-4 block">
+              {dict.subtitle}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+              {dict.title_part1} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-200">{dict.title_part2}</span>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <Link 
+              href={`/${lang}/cars`}
+              className="group flex items-center gap-3 text-white hover:text-primary transition-colors pb-2 border-b border-white/10 hover:border-primary"
             >
-              Showroom
-            </motion.span>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-bold text-white mt-3"
-            >
-              EXCLUSIVE <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-800">FLEET</span>
-            </motion.h2>
-          </div>
-          
-          {/* "Bütün Avtomobillər" düyməsi səni /cars səhifəsinə aparacaq */}
-          <Link href="/cars" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2 border-b border-gray-800 pb-1 hover:border-white">
-            Bütün Avtomobillər <ArrowUpRight size={18} />
-          </Link>
+              <span className="text-sm font-bold uppercase tracking-wider">{dict.view_all}</span>
+              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
 
-        {/* CARS GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          
-          {/* DÜZƏLİŞ: .slice(0, 6) kodu yalnız ilk 6 maşını göstərir */}
-          {cars.slice(0, 6).map((car, index) => (
+        {/* Maşınlar Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {popularCars.map((car, index) => (
             <motion.div
               key={car.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group relative h-full"
+              className="group"
             >
-              <Link href={`/cars/${car.id}`} className="block h-full cursor-pointer">
-                
-                <div className="relative bg-[#080808] rounded-[2rem] p-8 overflow-hidden transition-all duration-500 group-hover:bg-[#0a0a0a] h-full flex flex-col justify-between border border-white/5 group-hover:border-white/10">
+              <Link href={`/${lang}/cars/${car.id}`} className="block h-full">
+                <div className="relative h-full bg-[#0E0E0E] rounded-2xl overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.7)] border border-white/5 group-hover:border-primary/30 flex flex-col">
                   
-                  {/* Spotlight Effect */}
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-blue-900/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                  
-                  {/* Top Tags */}
-                  <div className="flex justify-between items-start relative z-10 mb-4">
-                    <span className="text-[10px] font-bold text-gray-500 border border-gray-800 px-3 py-1 rounded-full uppercase tracking-wider group-hover:border-gray-600 transition-colors">
-                      {car.category}
-                    </span>
-                    <div className="text-right">
-                      <span className="block text-2xl font-bold text-white">{car.price}₼</span>
-                      <span className="text-xs text-gray-500">/günlük</span>
-                    </div>
-                  </div>
-
-                  {/* Image */}
-                  <div className="relative h-56 w-full my-4 flex items-center justify-center">
-                    <motion.img
+                  {/* Şəkil */}
+                  <div className="relative h-[220px] w-full bg-gradient-to-b from-[#151515] to-[#0E0E0E] flex items-center justify-center overflow-hidden">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-primary/20 blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full" />
+                    
+                    <Image
                       src={car.image}
                       alt={car.name}
-                      className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] transform transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-2 relative z-20"
+                      fill
+                      className="object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-110 z-10"
                     />
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-2/3 h-8 bg-black/60 blur-xl rounded-full group-hover:w-3/4 transition-all duration-500" />
+                    
+                    <div className="absolute top-4 right-4 z-20 bg-black/40 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg">
+                      <span className="text-white font-bold text-sm">{car.price}₼</span>
+                      <span className="text-[10px] text-gray-400 font-light">/{dict.per_day}</span>
+                    </div>
                   </div>
 
-                  {/* Info Area */}
-                  <div className="relative z-10 mt-auto">
-                    
-                    <div className="flex justify-between items-center mb-6">
-                      <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors truncate pr-2">
+                  {/* Məlumat */}
+                  <div className="p-6 mt-auto">
+                    <div className="mb-6">
+                      <span className="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">
+                        {car.brand}
+                      </span>
+                      <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors duration-300 truncate">
                         {car.name}
                       </h3>
-                      
-                      <div className="w-10 h-10 flex-shrink-0 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-700 ease-out transform group-hover:rotate-45">
-                        <ArrowUpRight size={20} />
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-white/5 pt-4 mb-6">
+                      <div className="flex items-center gap-2">
+                        <Gauge size={16} className="text-gray-500" />
+                        <span className="text-xs text-gray-300 font-medium">{car.specs.speed}</span>
+                      </div>
+                      <div className="w-[1px] h-4 bg-white/10" />
+                      <div className="flex items-center gap-2">
+                        <Zap size={16} className="text-gray-500" />
+                        <span className="text-xs text-gray-300 font-medium">{car.specs.power}</span>
+                      </div>
+                      <div className="w-[1px] h-4 bg-white/10" />
+                      <div className="flex items-center gap-2">
+                        <Armchair size={16} className="text-gray-500" />
+                        <span className="text-xs text-gray-300 font-medium">{car.specs.seats}</span>
                       </div>
                     </div>
 
-                    {/* Specs */}
-                    <div className="grid grid-cols-3 gap-2 border-t border-white/5 pt-6">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Gauge size={14} />
-                          <span className="text-[10px] uppercase">0-100</span>
-                        </div>
-                        <p className="text-xs font-medium text-gray-300">{car.specs.speed}</p>
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Fuel size={14} />
-                          <span className="text-[10px] uppercase">Yanacaq</span>
-                        </div>
-                        <p className="text-xs font-medium text-gray-300">{car.specs.fuel}</p>
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Zap size={14} />
-                          <span className="text-[10px] uppercase">Mühərrik</span>
-                        </div>
-                        <p className="text-xs font-medium text-gray-300 truncate">{car.specs.engine}</p>
-                      </div>
-                    </div>
-
+                    <button className="w-full py-3.5 rounded-xl bg-white/5 border border-white/5 text-white text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 group-hover:bg-primary/10 group-hover:border-primary/50 group-hover:text-white">
+                      {dict.rent_btn || "Kirayələ"} <ArrowRight size={16} className="text-primary group-hover:translate-x-1 transition-transform" />
+                    </button>
                   </div>
                 </div>
               </Link>
