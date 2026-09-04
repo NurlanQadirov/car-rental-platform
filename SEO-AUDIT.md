@@ -92,6 +92,12 @@ kateqoriya filtrinin sınıq olması).
 |---|---------|--------------|
 | 31 | **`/cars` kataloqu JS-siz HTML-də TAM GÖRÜNMÜR — №4-dən də ağır.** `CarsClient` `useSearchParams()` işlədir və `<Suspense>` içindədir; Next.js statik prerender zamanı belə komponent üçün **yalnız fallback-i** (`Loading...`) HTML-ə yazır. Avtomobillərin adı, qiyməti və kateqoriyası HTML-də yalnız RSC payload-ının içində, `self.__next_f.push(...)` skriptində **escape edilmiş JSON** kimi mövcuddur — markup kimi YOX. Yoxlanış: `curl -s localhost:3000/az/cars \| grep -c "Loading..."` → 1, `aria-pressed` düymələri → 0. JavaScript icra etməyən AI crawler-lər (GPTBot, CCBot, PerplexityBot-un bir hissəsi) kataloqu boş görür. **Bu, FAZA 1-də yaranmayıb — köhnə kodda da eyni idi.** Düzgün həll: kart şəbəkəsini server komponentində render etmək, client-ə yalnız filtri (CSS ilə gizlətmə) buraxmaq. **FAZA 5.4-ə saxınılıb**, çünki FAZA 2 (slug + `/cars/kateqoriya/[slug]`) kataloqun marşrut strukturunu onsuz da dəyişəcək — refaktor bir dəfə edilməlidir. | `app/components/CarsClient.tsx` |
 
+### FAZA 2-də aşkarlanan əlavə problem
+
+| # | Problem | Fayl / sübut |
+|---|---------|--------------|
+| 32 | **Dil dəyişdirici slug-ları bilmirdi.** `Navbar`-dakı `localeHref()` sadəcə URL-in ilk seqmentini əvəzləyirdi (`/az/blog/x` → `/en/blog/x`). Rəqəm ID-ləri ilə bu işləyirdi, amma dilə görə fərqli slug-larla hər dil dəyişimə **əlavə 301 yönləndirmə** yaradırdı (istifadəçi üçün gecikmə, crawler üçün artıq sorğu). Düzəldildi: detal səhifələri `Navbar`-a dəqiq yol xəritəsi ötürür. Nəticə: yoxlanılan təkrarsız daxili link 133 → 79. | `app/components/Navbar.tsx` |
+
 ---
 
 ## 4. Mövcud vəziyyət: schema əhatə cədvəli

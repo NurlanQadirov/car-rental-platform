@@ -17,6 +17,8 @@ import type { ActionState } from "@/lib/form";
 export type CarFormValues = {
   image: string;
   model: LangValues;
+  /** URL slug-ı — hər dil üçün ayrıca. Boş buraxılsa modeldən yaradılır. */
+  slug: LangValues;
   desc: LangValues;
   maxSpeed: string;
   power: string;
@@ -87,6 +89,15 @@ export default function CarForm({
           values={values?.model}
           placeholder="Mercedes-Benz G63 AMG"
           required
+        />
+
+
+        <MultiLangField
+          label="URL slug"
+          name="slug"
+          values={values?.slug}
+          placeholder="mercedes-benz-g63-amg"
+          hint="Bənddə URL belə görünür: /az/... . Boş buraxılsa model adı əsasında avtomatik yaradılır. Yalnız kiçik latin hərf, rəqəm və defis. DƎYİŞDİRSƎNİZ KÖHNƎ ÜNVAN 301 ilə yenisinə yönləndiriləcək."
         />
 
         <MultiLangField

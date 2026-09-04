@@ -83,6 +83,23 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  /*
+   * FİLTR / SORĞU PARAMETRLİ ÜNVANLAR: `noindex, follow`.
+   *
+   * `/az/cars?brand=BMW&price=high` kimi ünvanlar eyni məzmunun süzülmüş
+   * variantıdır — indekslənsə dublikat məzmun və "crawl budget" itkisi olur.
+   * Canonical onsuz da parametrsiz `/az/cars`-a işarə edir; bu başlıq həmin
+   * siqnalı gücləndirir. `follow` qalır ki, avtomobil linkləri izlənsin.
+   *
+   * Bu, `metadata.robots` ilə edilə BİLMƏZDİ: səhifədə `searchParams` oxumaq
+   * onu dinamik render-ə məcbur edərdi və statik generasiya itərdi.
+   */
+  if (request.nextUrl.search !== "") {
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, follow");
+    return response;
+  }
+
   return NextResponse.next();
 }
 

@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { slugify } from "../lib/slug.mjs";
 
 const prisma = new PrismaClient();
 
@@ -297,9 +298,27 @@ const companyInfo = {
 
 /* ------------------------------------ Seed ------------------------------------ */
 
+/**
+ * Sətrin 3 dilli mətn sahəsindən slug sütunlarını qurur.
+ * Tərcüməsi boş olan dil üçün azərbaycanca mətndən istifadə edilir.
+ */
+function slugsFor(row, field) {
+  const az = row[`${field}Az`] ?? "";
+  return {
+    slugAz: slugify(az),
+    slugEn: slugify(row[`${field}En`] || az),
+    slugRu: slugify(row[`${field}Ru`] || az),
+  };
+}
+
 async function main() {
   if ((await prisma.category.count()) === 0) {
-    await prisma.category.createMany({ data: categories });
+    await prisma.category.createMany({
+      data: categories.map((category) => ({
+        ...category,
+        ...slugsFor(category, "name"),
+      })),
+    });
     console.log(`✓ ${categories.length} kateqoriya əlavə edildi.`);
   }
 
@@ -317,6 +336,10 @@ async function main() {
           modelAz: model,
           modelEn: model,
           modelRu: model,
+          // Model adı tərcümə olunmur (xüsusi isim) — slug hər 3 dildə eynidir.
+          slugAz: slugify(model),
+          slugEn: slugify(model),
+          slugRu: slugify(model),
           order: index + 1,
           categoryId: category.id,
         },
@@ -326,7 +349,11 @@ async function main() {
   }
 
   if ((await prisma.blog.count()) === 0) {
-    for (const blog of blogs) await prisma.blog.create({ data: blog });
+    for (const blog of blogs) {
+      await prisma.blog.create({
+        data: { ...blog, ...slugsFor(blog, "title") },
+      });
+    }
     console.log(`✓ ${blogs.length} bloq yazısı əlavə edildi.`);
   }
 

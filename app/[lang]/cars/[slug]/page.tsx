@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { getDictionary } from "@/get-dictionary";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import CarDetailsClient from "@/app/components/CarDetailsClient";
 import JsonLd from "@/app/components/JsonLd";
-import { getCar, getCarIds, getSiteContact } from "@/lib/queries";
 import {
-  LOCALES,
+  getCarByRef,
+  getCarSlugParams,
+  getSiteContact,
+  type CarView,
+} from "@/lib/queries";
+import {
   alternatesFor,
+  categoryPath,
   copy,
+  localizedPath,
   openGraphFor,
   twitterFor,
+  type LocalizedPaths,
   type SeoLocale,
 } from "@/lib/seo";
 import {
@@ -28,25 +35,28 @@ export const revalidate = 3600;
 interface PageProps {
   params: Promise<{
     lang: SeoLocale;
-    id: string;
+    slug: string;
   }>;
 }
 
-/**
- * Bazadakı BÜTÜN avtomobilləri 3 dildə build zamanı hazırla.
- *
- * `dynamicParams` (default `true`) sayəsində build-dən SONRA admin paneldən
- * əlavə edilən avtomobil də ilk sorğuda render olunur və keşlənir.
- */
+/** Hər dil üçün həmin dilin slug-ı ilə statik səhifə. */
 export async function generateStaticParams() {
-  const ids = await getCarIds();
-  return LOCALES.flatMap((lang) => ids.map((id) => ({ lang, id: String(id) })));
+  return getCarSlugParams();
+}
+
+/** Avtomobilin hər dildəki yolu — hreflang cütləri üçün. */
+function pathsFor(car: CarView): LocalizedPaths {
+  return {
+    az: `/cars/${car.slugs.az}`,
+    en: `/cars/${car.slugs.en}`,
+    ru: `/cars/${car.slugs.ru}`,
+  };
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang, id } = await params;
+  const { lang, slug } = await params;
   const c = copy(lang);
-  const car = await getCar(Number(id), lang);
+  const car = await getCarByRef(slug, lang);
 
   if (!car) {
     return {
@@ -58,12 +68,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = c.carTitle(car.model, car.category);
   const description = c.carDescription(car.model, String(car.price), car.category);
-  const path = `/cars/${car.id}`;
 
   return {
     title,
     description,
-    alternates: alternatesFor(lang, path),
+    alternates: alternatesFor(lang, pathsFor(car)),
     keywords: [
       car.model,
       car.brand,
@@ -74,7 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: openGraphFor(lang, {
       title,
       description: car.description || description,
-      path,
+      path: `/cars/${car.slug}`,
       image: car.image,
       imageAlt: c.carImageAlt(car.model, car.category),
     }),
@@ -88,21 +97,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function CarDetailsPage({ params }: PageProps) {
-  const { lang, id } = await params;
+  const { lang, slug } = await params;
 
-  const car = await getCar(Number(id), lang);
+  const car = await getCarByRef(slug, lang);
   if (!car) {
     notFound();
+  }
+
+  /*
+   * Köhnə rəqəm ID-si (`/az/cars/1`) və ya başqa dilin slug-ı gəlibsə, cari dilin
+   * kanonik slug ünvanına DAİMİ yönləndirmə edilir — dublikat məzmun olmasın və
+   * köhnə linklər 404 verməsin.
+   */
+  if (car.slug !== slug) {
+    permanentRedirect(localizedPath(lang, `/cars/${car.slug}`));
   }
 
   const [dict, contact] = await Promise.all([
     getDictionary(lang),
     getSiteContact(lang),
   ]);
+
   const c = copy(lang);
   const description =
     car.description || c.carDescription(car.model, String(car.price), car.category);
-  const path = `/cars/${car.id}`;
+  const path = `/cars/${car.slug}`;
 
   return (
     <main className="bg-[#020202] min-h-screen">
@@ -122,12 +141,14 @@ export default async function CarDetailsPage({ params }: PageProps) {
           breadcrumbSchema(lang, [
             { name: c.breadcrumb.home, path: "/" },
             { name: c.breadcrumb.cars, path: "/cars" },
+            { name: car.category, path: categoryPath(lang, car.categorySlug) },
             { name: car.model, path },
           ]),
           carProductSchema(
             lang,
             {
               id: car.id,
+              slug: car.slug,
               name: car.model,
               brand: car.brand,
               category: car.category,
@@ -140,8 +161,18 @@ export default async function CarDetailsPage({ params }: PageProps) {
         )}
       />
 
-      <Navbar dict={dict.navbar} lang={lang} contact={contact} />
-      <CarDetailsClient car={car} dict={dict.car_details} lang={lang} />
+      <Navbar
+        dict={dict.navbar}
+        lang={lang}
+        contact={contact}
+        alternates={pathsFor(car)}
+      />
+      <CarDetailsClient
+        car={car}
+        dict={dict.car_details}
+        lang={lang}
+        contact={contact}
+      />
       <Footer dict={dict.footer} lang={lang} contact={contact} />
     </main>
   );

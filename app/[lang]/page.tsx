@@ -106,7 +106,7 @@ export default async function Home({ params }: HomeProps) {
           carListSchema(
             lang,
             featuredCars.map((car) => ({
-              id: car.id,
+              slug: car.slug,
               name: car.model,
               image: car.image,
             })),

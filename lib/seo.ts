@@ -134,21 +134,61 @@ export function localizedUrl(locale: SeoLocale, path = "/"): string {
 }
 
 /**
+ * Bir səhifənin hər dildəki yolu.
+ *
+ * Slug-lar dilə görə fərqlənir (`/az/cars/ultra-luks` ↔ `/en/cars/ultra-luxury`),
+ * ona görə hreflang cütləri sadə sətir yolu ilə qurula bilməz — yol xəritəsi lazımdır.
+ */
+export type LocalizedPaths = Record<SeoLocale, string>;
+
+/** Eyni yolu bütün dillər üçün təkrarlayır (slug tərcümə olunmayan səhifələr). */
+export function samePathForAll(path: string): LocalizedPaths {
+  return { az: path, en: path, ru: path };
+}
+
+/**
  * Next.js Metadata `alternates` bloku: canonical + bütün dillər üçün hreflang.
- * `path` dil prefiksi OLMADAN verilir: "/", "/cars", "/blog/2" ...
+ *
+ * `path` iki formada verilə bilər:
+ *  - sətir — bütün dillərdə eyni yol: `alternatesFor(lang, "/cars")`
+ *  - yol xəritəsi — dilə görə fərqli slug:
+ *    `alternatesFor(lang, { az: "/cars/ultra-luks", en: "/cars/ultra-luxury", ru: "..." })`
+ *
+ * Yol dil prefiksi OLMADAN verilir.
  *
  * x-default olaraq default dil (az) səhifəsi göstərilir — həmin URL 200 qaytarır,
  * kök URL isə middleware tərəfindən yönləndirilir.
  */
-export function alternatesFor(locale: SeoLocale, path = "/") {
+export function alternatesFor(
+  locale: SeoLocale,
+  path: string | LocalizedPaths = "/"
+) {
+  const paths: LocalizedPaths =
+    typeof path === "string" ? samePathForAll(path) : path;
+
   const languages: Record<string, string> = {};
-  for (const l of LOCALES) languages[l] = localizedUrl(l, path);
-  languages["x-default"] = localizedUrl(DEFAULT_LOCALE, path);
+  for (const l of LOCALES) languages[l] = localizedUrl(l, paths[l]);
+  languages["x-default"] = localizedUrl(DEFAULT_LOCALE, paths[DEFAULT_LOCALE]);
 
   return {
-    canonical: localizedUrl(locale, path),
+    canonical: localizedUrl(locale, paths[locale]),
     languages,
   };
+}
+
+/**
+ * Kateqoriya səhifəsinin URL seqmenti — hər dildə fərqlidir.
+ * `/az/cars/kateqoriya/suv`, `/en/cars/category/suv`, `/ru/cars/kategoriya/vnedorozhnik`
+ */
+export const CATEGORY_SEGMENT: Record<SeoLocale, string> = {
+  az: "kateqoriya",
+  en: "category",
+  ru: "kategoriya",
+};
+
+/** ("en", "suv") -> "/cars/category/suv" (dil prefiksi olmadan). */
+export function categoryPath(locale: SeoLocale, slug: string): string {
+  return `/cars/${CATEGORY_SEGMENT[locale]}/${slug}`;
 }
 
 /* ------------------------------ OpenGraph / Twitter --------------------------- */
@@ -312,6 +352,20 @@ export function truncate(text: string, max = 160): string {
   return `${(lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : cut).trim()}…`;
 }
 
+
+/**
+ * Rus dilində say formaları: 1 автомобиль / 2 автомобиля / 5 автомобилей.
+ * 11–14 istisnadır — həmişə `many` forması.
+ */
+export function ruPlural(n: number, one: string, few: string, many: string): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 14) return many;
+  const mod10 = n % 10;
+  if (mod10 === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4) return few;
+  return many;
+}
+
 /* ------------------------------- SEO mətnləri -------------------------------- */
 
 type PageCopy = { title: string; description: string };
@@ -333,6 +387,14 @@ type SeoCopy = {
   notFound: PageCopy;
   /** Dinamik səhifələr üçün şablonlar. */
   carTitle: (name: string, category: string) => string;
+  /**
+   * Kateqoriya landing səhifəsi.
+   * `count` və `minPrice` BAZADAN hesablanır — mətndə uydurma rəqəm yoxdur.
+   */
+  categoryTitle: (name: string) => string;
+  categoryDescription: (name: string, count: number, minPrice: number) => string;
+  /** Səhifənin ilk (cavab-öndə) cümləsi — AI mühərrikləri üçün sitat mənbəyi. */
+  categoryIntro: (name: string, count: number, minPrice: number) => string;
   carDescription: (name: string, price: string, category: string) => string;
   carImageAlt: (name: string, category: string) => string;
   blogImageAlt: (title: string) => string;
@@ -343,6 +405,7 @@ type SeoCopy = {
   breadcrumb: {
     home: string;
     cars: string;
+    categories: string;
     blog: string;
     services: string;
     about: string;
@@ -352,6 +415,7 @@ type SeoCopy = {
   /** Aria etiketləri (əlçatanlıq). */
   aria: {
     mainNav: string;
+    categoryNav: string;
     openMenu: string;
     closeMenu: string;
     languageSwitcher: string;
@@ -436,6 +500,11 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
       description: "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
     },
     carTitle: (name, category) => `${name} İcarəsi Bakıda — ${category}`,
+    categoryTitle: (name) => `${name} İcarəsi Bakıda — Qiymətlər və Model Siyahısı`,
+    categoryDescription: (name, count, minPrice) =>
+      `Bakıda ${name} kateqoriyasında ${count} avtomobil icarəyə verilir. Gündəlik tarif ${minPrice}₼-dan başlayır. Model, mühərrik və qiymət müqayisəsi.`,
+    categoryIntro: (name, count, minPrice) =>
+      `Bakıda ${name} kateqoriyasında ${count} avtomobil icarəyə verilir və gündəlik tarif ${minPrice}₼-dan başlayır.`,
     carDescription: (name, price, category) =>
       `${name} (${category}) Bakıda gündəlik ${price}₼-dan icarəyə. Tam KASKO sığorta, depozit tələb olunmur, aeroporta və otelə pulsuz çatdırılma.`,
     carImageAlt: (name, category) =>
@@ -450,6 +519,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     breadcrumb: {
       home: "Ana səhifə",
       cars: "Avtomobillər",
+      categories: "Kateqoriyalar",
       blog: "Bloq",
       services: "Xidmətlər",
       about: "Haqqımızda",
@@ -458,6 +528,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     },
     aria: {
       mainNav: "Əsas naviqasiya",
+      categoryNav: "Avtomobil kateqoriyaları",
       openMenu: "Menyunu aç",
       closeMenu: "Menyunu bağla",
       languageSwitcher: "Sayt dilini dəyiş",
@@ -550,6 +621,11 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
       description: "The page you are looking for does not exist or has moved.",
     },
     carTitle: (name, category) => `Rent ${name} in Baku — ${category}`,
+    categoryTitle: (name) => `${name} Car Rental in Baku — Prices and Model List`,
+    categoryDescription: (name, count, minPrice) =>
+      `${count} ${count === 1 ? "car is" : "cars are"} available for rent in the ${name} category in Baku. Daily rates start from ${minPrice} AZN. Compare models, engines and prices.`,
+    categoryIntro: (name, count, minPrice) =>
+      `${count} ${count === 1 ? "car" : "cars"} in the ${name} category ${count === 1 ? "is" : "are"} available for rent in Baku, and daily rates start from ${minPrice} AZN.`,
     carDescription: (name, price, category) =>
       `Rent a ${name} (${category}) in Baku from ${price} AZN per day. Full CASCO insurance, no deposit required, free delivery to the airport or your hotel.`,
     carImageAlt: (name, category) =>
@@ -562,6 +638,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     breadcrumb: {
       home: "Home",
       cars: "Cars",
+      categories: "Categories",
       blog: "Blog",
       services: "Services",
       about: "About Us",
@@ -570,6 +647,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     },
     aria: {
       mainNav: "Main navigation",
+      categoryNav: "Car categories",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       languageSwitcher: "Change site language",
@@ -662,6 +740,11 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
       description: "Запрашиваемая страница не существует или была перемещена.",
     },
     carTitle: (name, category) => `Аренда ${name} в Баку — ${category}`,
+    categoryTitle: (name) => `Аренда ${name} в Баку — цены и список моделей`,
+    categoryDescription: (name, count, minPrice) =>
+      `В Баку в категории «${name}» ${ruPlural(count, "доступен", "доступно", "доступно")} ${count} ${ruPlural(count, "автомобиль", "автомобиля", "автомобилей")}. Суточный тариф — от ${minPrice} ₼. Сравнение моделей, двигателей и цен.`,
+    categoryIntro: (name, count, minPrice) =>
+      `В Баку в категории «${name}» ${ruPlural(count, "доступен", "доступно", "доступно")} ${count} ${ruPlural(count, "автомобиль", "автомобиля", "автомобилей")}, а суточный тариф начинается от ${minPrice} ₼.`,
     carDescription: (name, price, category) =>
       `Аренда ${name} (${category}) в Баку от ${price}₼ в сутки. Полное КАСКО, без депозита, бесплатная доставка в аэропорт или отель.`,
     carImageAlt: (name, category) =>
@@ -674,6 +757,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     breadcrumb: {
       home: "Главная",
       cars: "Автомобили",
+      categories: "Категории",
       blog: "Блог",
       services: "Услуги",
       about: "О нас",
@@ -682,6 +766,7 @@ export const seoCopy: Record<SeoLocale, SeoCopy> = {
     },
     aria: {
       mainNav: "Основная навигация",
+      categoryNav: "Категории автомобилей",
       openMenu: "Открыть меню",
       closeMenu: "Закрыть меню",
       languageSwitcher: "Сменить язык сайта",

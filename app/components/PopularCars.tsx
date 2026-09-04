@@ -70,7 +70,7 @@ export default function PopularCars({ dict, lang, cars }: PopularCarsProps) {
               transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <Link href={`/${lang}/cars/${car.id}`} aria-label={c.aria.carLink(car.model)} className="block h-full">
+              <Link href={`/${lang}/cars/${car.slug}`} aria-label={c.aria.carLink(car.model)} className="block h-full">
                 <div className="relative h-full bg-[#0E0E0E] rounded-2xl overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.7)] border border-white/5 group-hover:border-primary/30 flex flex-col">
                   
                   {/* Şəkil */}

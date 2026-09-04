@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Check, Fuel, Gauge, Zap, Calendar } from "lucide-react";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
-import { CONTACT, copy, type SeoLocale } from "@/lib/seo";
-import type { CarView } from "@/lib/queries";
+import { categoryPath, copy, localizedPath, type SeoLocale } from "@/lib/seo";
+import type { CarView, SiteContact } from "@/lib/queries";
 
 interface CarDetailsProps {
   /** Bazadan gələn avtomobil. */
@@ -23,9 +23,16 @@ interface CarDetailsProps {
     order_desc: string;
   };
   lang: SeoLocale;
+  /** Bazadan gələn əlaqə məlumatı — WhatsApp sifariş düyməsi üçün. */
+  contact: SiteContact;
 }
 
-export default function CarDetailsClient({ car, dict, lang }: CarDetailsProps) {
+export default function CarDetailsClient({
+  car,
+  dict,
+  lang,
+  contact,
+}: CarDetailsProps) {
   const c = copy(lang);
 
   const text = car.description;
@@ -60,7 +67,17 @@ export default function CarDetailsClient({ car, dict, lang }: CarDetailsProps) {
 
         <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="space-y-8">
           <div>
-            <span className="text-primary tracking-[0.2em] text-sm font-bold uppercase border border-primary/20 px-3 py-1 rounded-full bg-primary/10">{car.category}</span>
+            {/*
+              Kateqoriya nişanı indi kateqoriya səhifəsinə keçiddir — avtomobil ↔
+              kateqoriya arasında indekslənən daxili link. Siniflər eynidir,
+              görünüş dəyişmir (yalnız hover rəngi əlavə olunub).
+            */}
+            <Link
+              href={localizedPath(lang, categoryPath(lang, car.categorySlug))}
+              className="text-primary tracking-[0.2em] text-sm font-bold uppercase border border-primary/20 px-3 py-1 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+            >
+              {car.category}
+            </Link>
             <h1 className="text-4xl md:text-6xl font-bold text-white mt-4 mb-2">{car.model}</h1>
             <p className="text-gray-400 leading-relaxed text-lg">{text}</p>
           </div>
@@ -85,7 +102,7 @@ export default function CarDetailsClient({ car, dict, lang }: CarDetailsProps) {
               <div className="flex flex-col items-end gap-1"><span className="flex items-center gap-1 text-green-500 text-sm"><Check size={14} aria-hidden="true" /> {dict.available}</span><span className="text-gray-500 text-xs">{dict.no_deposit}</span></div>
             </div>
             <Link
-              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Salam, ${car.model} icarə etmək istəyirəm.`)}`}
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Salam, ${car.model} icarə etmək istəyirəm.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={c.aria.whatsapp}

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
-import { tr, type Locale } from "@/lib/i18n";
+import { LOCALES, tr, type Locale } from "@/lib/i18n";
 import { sanitizeHtml } from "@/lib/sanitize";
 import {
   ADDRESS,
@@ -31,6 +31,24 @@ import {
  */
 
 /* ------------------------------- Köməkçilər -------------------------------- */
+
+/** Sətrin 3 dilli slug sütunlarını {az, en, ru} obyektinə yığır. */
+type SlugRow = { slugAz: string; slugEn: string; slugRu: string };
+
+function slugsOf(row: SlugRow): Record<Locale, string> {
+  return { az: row.slugAz, en: row.slugEn, ru: row.slugRu };
+}
+
+/**
+ * Slug və ya köhnə rəqəm ID-si üzrə axtarış şərti.
+ *
+ * Köhnə `/cars/1` tipli linklər sınmasın deyə rəqəm ID-si də qəbul edilir;
+ * səhifə sonra 301 ilə düzgün slug ünvanına yönləndirir.
+ */
+function refWhere(ref: string) {
+  if (/^\d+$/.test(ref)) return { id: Number(ref) };
+  return { OR: [{ slugAz: ref }, { slugEn: ref }, { slugRu: ref }] };
+}
 
 function localeToIntl(locale: Locale) {
   return locale === "az" ? "az-AZ" : locale === "ru" ? "ru-RU" : "en-US";
@@ -62,6 +80,9 @@ export async function getCars(locale: Locale, options?: { featuredOnly?: boolean
     brand: car.brand,
     category: tr(car.category, "name", locale),
     categoryId: car.categoryId,
+    categorySlug: slugsOf(car.category)[locale],
+    slug: slugsOf(car)[locale],
+    slugs: slugsOf(car),
     price: car.pricePerDay,
     specs: {
       speed: car.maxSpeed,
@@ -77,9 +98,15 @@ export async function getCars(locale: Locale, options?: { featuredOnly?: boolean
 
 export type CarView = Awaited<ReturnType<typeof getCars>>[number];
 
-export async function getCar(id: number, locale: Locale): Promise<CarView | null> {
-  const car = await prisma.car.findUnique({
-    where: { id },
+/**
+ * Avtomobili slug VƏ YA köhnə rəqəm ID-si ilə tapır.
+ *
+ * `ref` cari dilin slug-ı deyilsə (başqa dilin slug-ı və ya rəqəm ID),
+ * səhifə `car.slug` ilə müqayisə edib 301 yönləndirmə edir.
+ */
+export async function getCarByRef(ref: string, locale: Locale): Promise<CarView | null> {
+  const car = await prisma.car.findFirst({
+    where: refWhere(ref),
     include: { category: true },
   });
 
@@ -93,6 +120,9 @@ export async function getCar(id: number, locale: Locale): Promise<CarView | null
     brand: car.brand,
     category: tr(car.category, "name", locale),
     categoryId: car.categoryId,
+    categorySlug: slugsOf(car.category)[locale],
+    slug: slugsOf(car)[locale],
+    slugs: slugsOf(car),
     price: car.pricePerDay,
     specs: {
       speed: car.maxSpeed,
@@ -146,10 +176,37 @@ export async function getCategories(locale: Locale) {
   return categories.map((category) => ({
     id: category.id,
     name: tr(category, "name", locale),
+    slug: slugsOf(category)[locale],
+    slugs: slugsOf(category),
   }));
 }
 
 export type CategoryView = Awaited<ReturnType<typeof getCategories>>[number];
+
+/** Kateqoriyanı slug (istənilən dildə) ilə tapır — landing səhifəsi üçün. */
+export async function getCategoryByRef(
+  ref: string,
+  locale: Locale
+): Promise<CategoryView | null> {
+  const category = await prisma.category.findFirst({ where: refWhere(ref) });
+  if (!category) return null;
+
+  return {
+    id: category.id,
+    name: tr(category, "name", locale),
+    slug: slugsOf(category)[locale],
+    slugs: slugsOf(category),
+  };
+}
+
+/** Kateqoriyaya aid avtomobillər. */
+export async function getCarsByCategory(
+  categoryId: number,
+  locale: Locale
+): Promise<CarView[]> {
+  const cars = await getCars(locale);
+  return cars.filter((car) => car.categoryId === categoryId);
+}
 
 /* ------------------------------------ Bloq ------------------------------------- */
 
@@ -165,6 +222,8 @@ export async function getBlogs(locale: Locale, options?: { limit?: number }) {
     title: tr(blog, "title", locale),
     excerpt: tr(blog, "excerpt", locale),
     category: tr(blog, "category", locale),
+    slug: slugsOf(blog)[locale],
+    slugs: slugsOf(blog),
     date: formatDate(blog.publishedAt, locale),
     publishedAt: blog.publishedAt.toISOString(),
     updatedAt: blog.updatedAt.toISOString(),
@@ -173,8 +232,9 @@ export async function getBlogs(locale: Locale, options?: { limit?: number }) {
 
 export type BlogListItem = Awaited<ReturnType<typeof getBlogs>>[number];
 
-export async function getBlog(id: number, locale: Locale) {
-  const blog = await prisma.blog.findUnique({ where: { id } });
+/** Məqaləni slug VƏ YA köhnə rəqəm ID-si ilə tapır (bax `getCarByRef`). */
+export async function getBlogByRef(ref: string, locale: Locale) {
+  const blog = await prisma.blog.findFirst({ where: refWhere(ref) });
   if (!blog) return null;
 
   return {
@@ -189,13 +249,15 @@ export async function getBlog(id: number, locale: Locale) {
      */
     content: sanitizeHtml(tr(blog, "content", locale)),
     category: tr(blog, "category", locale),
+    slug: slugsOf(blog)[locale],
+    slugs: slugsOf(blog),
     date: formatDate(blog.publishedAt, locale),
     publishedAt: blog.publishedAt.toISOString(),
     updatedAt: blog.updatedAt.toISOString(),
   };
 }
 
-export type BlogView = NonNullable<Awaited<ReturnType<typeof getBlog>>>;
+export type BlogView = NonNullable<Awaited<ReturnType<typeof getBlogByRef>>>;
 
 /* ---------------------------------- Xidmətlər ---------------------------------- */
 
@@ -308,38 +370,85 @@ export type SiteContact = Awaited<ReturnType<typeof getSiteContact>>;
 /* ------------------------------ Sitemap / marşrutlar ---------------------------- */
 
 /**
- * `generateStaticParams()` üçün — dil-agnostikdir, tərcümə oxumur.
- * Bazadakı BÜTÜN avtomobillər build zamanı statik səhifə alsın deyə.
+ * `generateStaticParams()` üçün: hər dil üçün HƏMİN dilin slug-ı.
+ *
+ * `dynamicParams` (default `true`) sayəsində build-dən SONRA admin panəldən
+ * əlavə edilən sətir də ilk sorğuda render olunur və keşlənir.
  */
-export async function getCarIds(): Promise<number[]> {
+export async function getCarSlugParams(): Promise<{ lang: Locale; slug: string }[]> {
   const rows = await prisma.car.findMany({
-    select: { id: true },
+    select: { slugAz: true, slugEn: true, slugRu: true },
     orderBy: [{ order: "asc" }, { id: "asc" }],
   });
-  return rows.map((row) => row.id);
+
+  return rows.flatMap((row) =>
+    LOCALES.map((lang) => ({ lang, slug: slugsOf(row)[lang] }))
+  );
 }
 
-export async function getBlogIds(): Promise<number[]> {
+export async function getBlogSlugParams(): Promise<{ lang: Locale; slug: string }[]> {
   const rows = await prisma.blog.findMany({
-    select: { id: true },
+    select: { slugAz: true, slugEn: true, slugRu: true },
     orderBy: { publishedAt: "desc" },
   });
-  return rows.map((row) => row.id);
+
+  return rows.flatMap((row) =>
+    LOCALES.map((lang) => ({ lang, slug: slugsOf(row)[lang] }))
+  );
 }
 
-/** Sitemap üçün — `lastModified` real `updatedAt` sahəsindən gəlir. */
-export async function getCarSitemapRows() {
-  return prisma.car.findMany({
-    select: { id: true, updatedAt: true },
+export async function getCategorySlugParams(): Promise<
+  { lang: Locale; slug: string }[]
+> {
+  const rows = await prisma.category.findMany({
+    select: { slugAz: true, slugEn: true, slugRu: true },
     orderBy: [{ order: "asc" }, { id: "asc" }],
   });
+
+  return rows.flatMap((row) =>
+    LOCALES.map((lang) => ({ lang, slug: slugsOf(row)[lang] }))
+  );
+}
+
+/**
+ * Sitemap üçün — `lastModified` real `updatedAt` sahəsindən gəlir,
+ * yollar isə hər dilin öz slug-ından (hreflang cütləri düzgün qurulsun deyə).
+ */
+export async function getCarSitemapRows() {
+  const rows = await prisma.car.findMany({
+    select: { slugAz: true, slugEn: true, slugRu: true, updatedAt: true },
+    orderBy: [{ order: "asc" }, { id: "asc" }],
+  });
+
+  return rows.map((row) => ({ slugs: slugsOf(row), updatedAt: row.updatedAt }));
 }
 
 export async function getBlogSitemapRows() {
-  return prisma.blog.findMany({
-    select: { id: true, publishedAt: true, updatedAt: true },
+  const rows = await prisma.blog.findMany({
+    select: {
+      slugAz: true,
+      slugEn: true,
+      slugRu: true,
+      publishedAt: true,
+      updatedAt: true,
+    },
     orderBy: { publishedAt: "desc" },
   });
+
+  return rows.map((row) => ({
+    slugs: slugsOf(row),
+    publishedAt: row.publishedAt,
+    updatedAt: row.updatedAt,
+  }));
+}
+
+export async function getCategorySitemapRows() {
+  const rows = await prisma.category.findMany({
+    select: { slugAz: true, slugEn: true, slugRu: true, updatedAt: true },
+    orderBy: [{ order: "asc" }, { id: "asc" }],
+  });
+
+  return rows.map((row) => ({ slugs: slugsOf(row), updatedAt: row.updatedAt }));
 }
 
 /**

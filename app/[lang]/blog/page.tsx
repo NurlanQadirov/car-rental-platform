@@ -77,7 +77,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           blogListSchema(
             lang,
             blogs.map((blog) => ({
-              id: blog.id,
+              slug: blog.slug,
               title: blog.title,
               publishedAt: blog.publishedAt,
               image: blog.image,
@@ -105,7 +105,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           {blogs.map((blog, index) => (
             <Link
               key={blog.id}
-              href={`/${lang}/blog/${blog.id}`}
+              href={`/${lang}/blog/${blog.slug}`}
               aria-label={c.aria.blogLink(blog.title)}
               className="group bg-[#0E0E0E] rounded-2xl overflow-hidden border border-white/5 hover:border-primary/30 transition-all duration-300 block"
             >

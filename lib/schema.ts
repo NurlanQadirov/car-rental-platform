@@ -260,6 +260,8 @@ export function webPageSchema({
 
 export type SchemaCar = {
   id: number;
+  /** URL slug-ı (cari dil) — `sku` üçün `id`, ünvan üçün bu işlədilir. */
+  slug: string;
   name: string;
   brand: string;
   category: string;
@@ -292,7 +294,7 @@ export function carProductSchema(
   car: SchemaCar,
   description: string
 ): Json {
-  const url = localizedUrl(locale, `/cars/${car.id}`);
+  const url = localizedUrl(locale, `/cars/${car.slug}`);
   const price = car.price;
   const topSpeed = numeric(car.specs.speed);
   const horsePower = numeric(car.specs.power);
@@ -388,12 +390,15 @@ export function carProductSchema(
 /** Kataloq səhifəsi üçün avtomobil siyahısı. */
 export function carListSchema(
   locale: SeoLocale,
-  cars: Pick<SchemaCar, "id" | "name" | "image">[],
-  listName: string
+  cars: Pick<SchemaCar, "slug" | "name" | "image">[],
+  listName: string,
+  options?: { path?: string; id?: string }
 ): Json {
+  const listPath = options?.path ?? "/cars";
+
   return {
     "@type": "ItemList",
-    "@id": `${localizedUrl(locale, "/cars")}#itemlist`,
+    "@id": options?.id ?? `${localizedUrl(locale, listPath)}#itemlist`,
     name: listName,
     numberOfItems: cars.length,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
@@ -401,7 +406,7 @@ export function carListSchema(
       "@type": "ListItem",
       position: index + 1,
       name: car.name,
-      url: localizedUrl(locale, `/cars/${car.id}`),
+      url: localizedUrl(locale, `/cars/${car.slug}`),
       image: car.image,
     })),
   };
@@ -411,6 +416,7 @@ export function carListSchema(
 
 export type SchemaBlog = {
   id: number;
+  slug: string;
   image: string;
   title: string;
   category: string;
@@ -421,7 +427,7 @@ export type SchemaBlog = {
 
 /** Bloq yazısı üçün `BlogPosting` sxemi. */
 export function articleSchema(locale: SeoLocale, blog: SchemaBlog): Json {
-  const url = localizedUrl(locale, `/blog/${blog.id}`);
+  const url = localizedUrl(locale, `/blog/${blog.slug}`);
   const plain = stripHtml(blog.content);
 
   return {
@@ -449,7 +455,7 @@ export function articleSchema(locale: SeoLocale, blog: SchemaBlog): Json {
 /** Bloq siyahısı səhifəsi üçün `Blog` + element siyahısı. */
 export function blogListSchema(
   locale: SeoLocale,
-  blogs: { id: number; title: string; publishedAt: string; image: string }[],
+  blogs: { slug: string; title: string; publishedAt: string; image: string }[],
   listName: string
 ): Json {
   return {
@@ -461,9 +467,9 @@ export function blogListSchema(
     publisher: { "@id": ORGANIZATION_ID },
     blogPost: blogs.map((blog) => ({
       "@type": "BlogPosting",
-      "@id": `${localizedUrl(locale, `/blog/${blog.id}`)}#article`,
+      "@id": `${localizedUrl(locale, `/blog/${blog.slug}`)}#article`,
       headline: truncate(blog.title, 110),
-      url: localizedUrl(locale, `/blog/${blog.id}`),
+      url: localizedUrl(locale, `/blog/${blog.slug}`),
       image: blog.image,
       datePublished: blog.publishedAt,
       author: { "@id": ORGANIZATION_ID },

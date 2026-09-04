@@ -26,6 +26,7 @@ export default async function EditCategoryPage({
       <CategoryForm
         action={updateCategory.bind(null, category.id)}
         name={trAll(category, "name")}
+        slug={trAll(category, "slug")}
         order={category.order}
         submitLabel="Yadda saxla"
       />

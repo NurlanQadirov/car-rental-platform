@@ -20,6 +20,12 @@ model Category {
   nameAz    String
   nameEn    String
   nameRu    String
+
+  /// URL slug-ı — hər dil üçün ayrıca (`/az/cars/mercedes-benz-g63-amg`).
+  /// Admin panelində avtomatik doldurulur, əl ilə redaktə oluna bilər.
+  slugAz String @unique
+  slugEn String @unique
+  slugRu String @unique
   order     Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -39,6 +45,12 @@ model Car {
   modelAz String
   modelEn String
   modelRu String
+
+  /// URL slug-ı — hər dil üçün ayrıca (`/az/cars/mercedes-benz-g63-amg`).
+  /// Admin panelində avtomatik doldurulur, əl ilə redaktə oluna bilər.
+  slugAz String @unique
+  slugEn String @unique
+  slugRu String @unique
 
   // Qısa təsvir 3 dildə
   descAz String @default("")
@@ -76,6 +88,12 @@ model Blog {
   titleAz String
   titleEn String
   titleRu String
+
+  /// URL slug-ı — hər dil üçün ayrıca (`/az/cars/mercedes-benz-g63-amg`).
+  /// Admin panelində avtomatik doldurulur, əl ilə redaktə oluna bilər.
+  slugAz String @unique
+  slugEn String @unique
+  slugRu String @unique
 
   // Qısa təsvir (siyahı kartlarında görünür)
   excerptAz String @default("")

@@ -5,11 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "postinstall": "prisma generate",
-    "prebuild": "prisma migrate deploy && node prisma/seed.mjs",
+    "prebuild": "prisma migrate deploy && node prisma/seed.mjs && node prisma/backfill-slugs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:seed": "node prisma/seed.mjs"
+    "db:seed": "node prisma/seed.mjs",
+    "db:slugs": "node prisma/backfill-slugs.mjs",
+    "seo:links": "node scripts/check-links.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.mjs"

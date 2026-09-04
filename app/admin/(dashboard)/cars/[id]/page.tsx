@@ -36,6 +36,7 @@ export default async function EditCarPage({
           ...car,
           model: trAll(car, "model"),
           desc: trAll(car, "desc"),
+          slug: trAll(car, "slug"),
         }}
         submitLabel="Yadda saxla"
       />

@@ -8,11 +8,14 @@ import type { ActionState } from "@/lib/form";
 export default function CategoryForm({
   action,
   name,
+  slug,
   order,
   submitLabel,
 }: {
   action: (state: ActionState, formData: FormData) => Promise<ActionState>;
   name?: LangValues;
+  /** URL slug-ı — hər dil üçün ayrıca. Boş buraxılsa addan yaradılır. */
+  slug?: LangValues;
   order?: number;
   submitLabel?: string;
 }) {
@@ -29,6 +32,15 @@ export default function CategoryForm({
           values={name}
           placeholder="SUV"
           required
+        />
+
+
+        <MultiLangField
+          label="URL slug"
+          name="slug"
+          values={slug}
+          placeholder="suv"
+          hint="Bənddə URL belə görünür: /az/... . Boş buraxılsa kateqoriya adı əsasında avtomatik yaradılır. Yalnız kiçik latin hərf, rəqəm və defis. DƎYİŞDİRSƎNİZ KÖHNƎ ÜNVAN 301 ilə yenisinə yönləndiriləcək."
         />
 
         <Field

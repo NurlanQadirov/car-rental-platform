@@ -28,6 +28,7 @@ export default async function EditBlogPage({
         values={{
           image: blog.image,
           title: trAll(blog, "title"),
+          slug: trAll(blog, "slug"),
           excerpt: trAll(blog, "excerpt"),
           content: trAll(blog, "content"),
           category: trAll(blog, "category"),

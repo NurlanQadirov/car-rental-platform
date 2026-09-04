@@ -7,17 +7,24 @@ import JsonLd from "@/app/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Tag, Clock } from "lucide-react";
-import { notFound } from "next/navigation";
-import { getBlog, getBlogIds, getBlogs, getSiteContact } from "@/lib/queries";
+import { notFound, permanentRedirect } from "next/navigation";
+import {
+  getBlogByRef,
+  getBlogSlugParams,
+  getBlogs,
+  getSiteContact,
+  type BlogView,
+} from "@/lib/queries";
 import { articleSchema, breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 import {
-  LOCALES,
   alternatesFor,
   copy,
+  localizedPath,
   openGraphFor,
   stripHtml,
   truncate,
   twitterFor,
+  type LocalizedPaths,
   type SeoLocale,
 } from "@/lib/seo";
 
@@ -27,14 +34,22 @@ export const revalidate = 3600;
 interface PageProps {
   params: Promise<{
     lang: SeoLocale;
-    id: string;
+    slug: string;
   }>;
 }
 
-/** Bazadakı bütün bloq yazılarını 3 dildə build zamanı hazırla. */
+/** Hər dil üçün həmin dilin slug-ı ilə statik səhifə. */
 export async function generateStaticParams() {
-  const ids = await getBlogIds();
-  return LOCALES.flatMap((lang) => ids.map((id) => ({ lang, id: String(id) })));
+  return getBlogSlugParams();
+}
+
+/** Məqalənin hər dildəki yolu — hreflang cütləri üçün. */
+function pathsFor(blog: BlogView): LocalizedPaths {
+  return {
+    az: `/blog/${blog.slugs.az}`,
+    en: `/blog/${blog.slugs.en}`,
+    ru: `/blog/${blog.slugs.ru}`,
+  };
 }
 
 /** Oxu müddəti — dəqiqədə ~200 söz (hardcode "5 min" əvəzinə real hesablama). */
@@ -44,9 +59,9 @@ function readingMinutes(plainText: string): number {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang, id } = await params;
+  const { lang, slug } = await params;
   const c = copy(lang);
-  const blog = await getBlog(Number(id), lang);
+  const blog = await getBlogByRef(slug, lang);
 
   if (!blog) {
     return {
@@ -60,12 +75,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     blog.excerpt.trim() !== ""
       ? truncate(blog.excerpt, 160)
       : truncate(stripHtml(blog.content), 160);
-  const path = `/blog/${blog.id}`;
+  const path = `/blog/${blog.slug}`;
 
   return {
     title: blog.title,
     description,
-    alternates: alternatesFor(lang, path),
+    alternates: alternatesFor(lang, pathsFor(blog)),
     authors: [{ name: "RentCarBaku" }],
     openGraph: openGraphFor(lang, {
       type: "article",
@@ -87,12 +102,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
-  const { lang, id } = await params;
+  const { lang, slug } = await params;
   const c = copy(lang);
 
-  const blog = await getBlog(Number(id), lang);
+  const blog = await getBlogByRef(slug, lang);
   if (!blog) {
     notFound();
+  }
+
+  /*
+   * Köhnə rəqəm ID-si (`/az/blog/1`) və ya başqa dilin slug-ı gəlibsə, cari dilin
+   * kanonik slug ünvanına DAİMİ yönləndirmə — köhnə linklər 404 verməsin.
+   */
+  if (blog.slug !== slug) {
+    permanentRedirect(localizedPath(lang, `/blog/${blog.slug}`));
   }
 
   const [dict, contact, allBlogs] = await Promise.all([
@@ -102,7 +125,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   ]);
 
   const otherBlogs = allBlogs.filter((item) => item.id !== blog.id);
-  const path = `/blog/${blog.id}`;
+  const path = `/blog/${blog.slug}`;
   const plain = stripHtml(blog.content);
 
   return (
@@ -128,6 +151,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           ]),
           articleSchema(lang, {
             id: blog.id,
+            slug: blog.slug,
             image: blog.image,
             title: blog.title,
             category: blog.category,
@@ -138,7 +162,12 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
       />
 
-      <Navbar dict={dict.navbar} lang={lang} contact={contact} />
+      <Navbar
+        dict={dict.navbar}
+        lang={lang}
+        contact={contact}
+        alternates={pathsFor(blog)}
+      />
 
       {/* Hero Image Section */}
       <div className="relative h-[60vh] w-full">
@@ -217,7 +246,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               {otherBlogs.map((otherBlog) => (
                 <Link
                   key={otherBlog.id}
-                  href={`/${lang}/blog/${otherBlog.id}`}
+                  href={`/${lang}/blog/${otherBlog.slug}`}
                   aria-label={c.aria.blogLink(otherBlog.title)}
                   className="group flex gap-4 items-center"
                 >

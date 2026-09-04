@@ -11,6 +11,7 @@ import {
   date,
   multiLang,
   requireAllLanguages,
+  resolveSlugs,
   revalidateSite,
   str,
   type ActionState,
@@ -48,9 +49,44 @@ function readForm(formData: FormData) {
     contentAz: sanitizeHtml(content.contentAz),
     contentEn: sanitizeHtml(content.contentEn),
     contentRu: sanitizeHtml(content.contentRu),
+    ...multiLang(formData, "slug"),
     publishedAt: date(formData, "publishedAt"),
   };
 }
+/**
+ * Slug sütunlarını həll edir: forma boş göndərilibsə {source} mətnindən
+ * avtomatik yaradılır, əl ilə yazılıbsa format və unikallıq yoxlanılır.
+ */
+async function slugsFor(
+  data: ReturnType<typeof readForm>,
+  currentId: number | null
+) {
+  return resolveSlugs({
+    submitted: {
+      slugAz: data.slugAz,
+      slugEn: data.slugEn,
+      slugRu: data.slugRu,
+    },
+    source: {
+      Az: data.titleAz,
+      En: data.titleEn,
+      Ru: data.titleRu,
+    },
+    fallbackPrefix: "blog",
+    isTaken: async (suffix, slug) => {
+      const where =
+        suffix === "Az"
+          ? { slugAz: slug }
+          : suffix === "En"
+            ? { slugEn: slug }
+            : { slugRu: slug };
+
+      const row = await prisma.blog.findFirst({ where, select: { id: true } });
+      return row !== null && row.id !== currentId;
+    },
+  });
+}
+
 
 /** Düz mətn sahələrindən bütün HTML-i silir. */
 function stripHtmlText(value: string): string {
@@ -90,7 +126,10 @@ export async function createBlog(
   const error = validate(data);
   if (error) return { error };
 
-  await prisma.blog.create({ data });
+  const slugs = await slugsFor(data, null);
+  if ("error" in slugs) return { error: slugs.error };
+
+  await prisma.blog.create({ data: { ...data, ...slugs.slugs } });
 
   revalidateSite(LIST_PATH);
   redirect(LIST_PATH);
@@ -109,7 +148,10 @@ export async function updateBlog(
 
   if (!Number.isInteger(id)) return { error: "Yanlış sorğu." };
 
-  await prisma.blog.update({ where: { id }, data });
+  const slugs = await slugsFor(data, id);
+  if ("error" in slugs) return { error: slugs.error };
+
+  await prisma.blog.update({ where: { id }, data: { ...data, ...slugs.slugs } });
 
   revalidateSite(LIST_PATH);
   redirect(LIST_PATH);

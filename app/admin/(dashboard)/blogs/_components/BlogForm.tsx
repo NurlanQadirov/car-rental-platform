@@ -9,6 +9,8 @@ import type { ActionState } from "@/lib/form";
 export type BlogFormValues = {
   image: string;
   title: LangValues;
+  /** URL slug-ı — hər dil üçün ayrıca. Boş buraxılsa başlıqdan yaradılır. */
+  slug: LangValues;
   excerpt: LangValues;
   content: LangValues;
   category: LangValues;
@@ -45,6 +47,15 @@ export default function BlogForm({
           values={values?.title}
           placeholder="Bakıda Avtomobil İcarəsi..."
           required
+        />
+
+
+        <MultiLangField
+          label="URL slug"
+          name="slug"
+          values={values?.slug}
+          placeholder="bakida-avtomobil-icaresi"
+          hint="Bənddə URL belə görünür: /az/... . Boş buraxılsa başlıq əsasında avtomatik yaradılır. Yalnız kiçik latin hərf, rəqəm və defis. DƎYİŞDİRSƎNİZ KÖHNƎ ÜNVAN 301 ilə yenisinə yönləndiriləcək."
         />
 
         <MultiLangField

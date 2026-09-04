@@ -68,7 +68,7 @@ export default function BlogPreview({ dict, lang = "az", blogs }: BlogPreviewPro
               className="group cursor-pointer"
             >
               <Link
-                href={`/${lang}/blog/${blog.id}`}
+                href={`/${lang}/blog/${blog.slug}`}
                 aria-label={c.aria.blogLink(blog.title)}
                 className="block h-full"
               >

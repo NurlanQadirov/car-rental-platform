@@ -76,7 +76,7 @@ export default async function CarsPage({ params }: PageProps) {
           ]),
           carListSchema(
             lang,
-            cars.map((car) => ({ id: car.id, name: car.model, image: car.image })),
+            cars.map((car) => ({ slug: car.slug, name: car.model, image: car.image })),
             c.cars.title
           )
         )}

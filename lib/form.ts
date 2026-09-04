@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { isValidSlug, slugify } from "@/lib/slug.mjs";
 import { isSafeHttpUrl, isSafeImageValue, stripTags } from "@/lib/sanitize";
 
 /**
@@ -181,6 +182,71 @@ export function requireAllLanguages(
   return `"${label}" sahəsi bu dil(lər)də boşdur: ${missing
     .map((suffix) => suffix.toUpperCase())
     .join(", ")}`;
+}
+
+
+/* ---------------------------------- Slug ----------------------------------- */
+
+export type SlugSuffix = "Az" | "En" | "Ru";
+export type SlugFields = { slugAz: string; slugEn: string; slugRu: string };
+
+/**
+ * Formadan gələn slug-ları həll edir.
+ *
+ * Qayda:
+ *  - Sahə BOŞDURSA — slug avtomatik olaraq mənbə mətndən yaradılır
+ *    ("Mercedes-Benz G63 AMG" → "mercedes-benz-g63-amg") və toqquşarsa
+ *    sonuna "-2", "-3" əlavə olunur.
+ *  - Sahə ƎL İLƎ DOLDURULUBSA — format yoxlanılır və başqa sətirdə istifadə
+ *    olunursa XƎTA qaytarılır. Səssizcə dəyişdirilmir: SEO üçün yazılan slug
+ *    istifadəçinin xəbəri olmadan başqa şeyə çevrilməməlidir.
+ *  - Dilə aid mənbə mətn boşdursa azərbaycanca mətndən istifadə olunur (`tr()` məntiqi).
+ */
+export async function resolveSlugs(options: {
+  /** Formadan gələn xam slug dəyərləri. */
+  submitted: Record<`slug${SlugSuffix}`, string>;
+  /** Slug boş olduqda istifadə olunan mənbə mətnlər (model / başlıq / ad). */
+  source: Record<SlugSuffix, string>;
+  /** Mənbə mətn də boş çıxarsa: "car", "blog", "category". */
+  fallbackPrefix: string;
+  /** Verilmiş slug BAŞQA sətirdə istifadə olunurmu? */
+  isTaken: (suffix: SlugSuffix, slug: string) => Promise<boolean>;
+}): Promise<{ slugs: SlugFields } | { error: string }> {
+  const { submitted, source, fallbackPrefix, isTaken } = options;
+  const suffixes: SlugSuffix[] = ["Az", "En", "Ru"];
+  const result: Partial<SlugFields> = {};
+
+  // Eyni formada iki dil üçün eyni slug yazılması problem deyil (ayrı sütunlardır).
+  for (const suffix of suffixes) {
+    const manual = submitted[`slug${suffix}`].trim().toLowerCase();
+
+    if (manual !== "") {
+      if (!isValidSlug(manual)) {
+        return {
+          error: `Slug (${suffix.toUpperCase()}) yalnız kiçik latın hərf, rəqəm və defisdən ibarət ola bilər: "mercedes-benz-g63-amg".`,
+        };
+      }
+      if (await isTaken(suffix, manual)) {
+        return {
+          error: `Slug (${suffix.toUpperCase()}) artıq başqa sətirdə istifadə olunur: "${manual}".`,
+        };
+      }
+      result[`slug${suffix}`] = manual;
+      continue;
+    }
+
+    const base = slugify(source[suffix] || source.Az);
+    let candidate = base !== "" ? base : `${fallbackPrefix}-${Date.now()}`;
+
+    for (let i = 2; await isTaken(suffix, candidate); i += 1) {
+      candidate = `${base !== "" ? base : fallbackPrefix}-${i}`;
+      if (i > 500) break;
+    }
+
+    result[`slug${suffix}`] = candidate;
+  }
+
+  return { slugs: result as SlugFields };
 }
 
 /**

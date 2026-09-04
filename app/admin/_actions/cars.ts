@@ -14,6 +14,7 @@ import {
   multiLang,
   plainStr,
   requireAllLanguages,
+  resolveSlugs,
   revalidateSite,
   str,
   type ActionState,
@@ -30,6 +31,7 @@ function readForm(formData: FormData) {
     image: str(formData, "image"),
     ...multiLang(formData, "model"),
     ...multiLang(formData, "desc"),
+    ...multiLang(formData, "slug"),
     maxSpeed: plainStr(formData, "maxSpeed"),
     power: plainStr(formData, "power"),
     seats: int(formData, "seats", 4),
@@ -42,6 +44,41 @@ function readForm(formData: FormData) {
     brand: plainStr(formData, "brand"),
     categoryId: int(formData, "categoryId"),
   };
+}
+
+
+/**
+ * Slug sütunlarını həll edir: forma boş göndərilibsə {source} mətnindən
+ * avtomatik yaradılır, əl ilə yazılıbsa format və unikallıq yoxlanılır.
+ */
+async function slugsFor(
+  data: ReturnType<typeof readForm>,
+  currentId: number | null
+) {
+  return resolveSlugs({
+    submitted: {
+      slugAz: data.slugAz,
+      slugEn: data.slugEn,
+      slugRu: data.slugRu,
+    },
+    source: {
+      Az: data.modelAz,
+      En: data.modelEn,
+      Ru: data.modelRu,
+    },
+    fallbackPrefix: "car",
+    isTaken: async (suffix, slug) => {
+      const where =
+        suffix === "Az"
+          ? { slugAz: slug }
+          : suffix === "En"
+            ? { slugEn: slug }
+            : { slugRu: slug };
+
+      const row = await prisma.car.findFirst({ where, select: { id: true } });
+      return row !== null && row.id !== currentId;
+    },
+  });
 }
 
 async function validate(data: ReturnType<typeof readForm>): Promise<string | null> {
@@ -100,7 +137,10 @@ export async function createCar(
   const error = await validate(data);
   if (error) return { error };
 
-  await prisma.car.create({ data });
+  const slugs = await slugsFor(data, null);
+  if ("error" in slugs) return { error: slugs.error };
+
+  await prisma.car.create({ data: { ...data, ...slugs.slugs } });
 
   revalidateSite(LIST_PATH);
   redirect(LIST_PATH);
@@ -119,7 +159,10 @@ export async function updateCar(
 
   if (!Number.isInteger(id)) return { error: "Yanlış sorğu." };
 
-  await prisma.car.update({ where: { id }, data });
+  const slugs = await slugsFor(data, id);
+  if ("error" in slugs) return { error: slugs.error };
+
+  await prisma.car.update({ where: { id }, data: { ...data, ...slugs.slugs } });
 
   revalidateSite(LIST_PATH);
   redirect(LIST_PATH);

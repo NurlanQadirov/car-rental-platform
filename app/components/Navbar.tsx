@@ -11,7 +11,7 @@ import {
   Variants,
 } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { LOCALES, copy, type SeoLocale } from "@/lib/seo";
+import { LOCALES, copy, type LocalizedPaths, type SeoLocale } from "@/lib/seo";
 import type { SiteContact } from "@/lib/queries";
 
 interface NavbarProps {
@@ -27,9 +27,21 @@ interface NavbarProps {
   lang: SeoLocale;
   /** Bazadan gələn əlaqə məlumatı (WhatsApp düyməsi üçün). */
   contact: SiteContact;
+  /**
+   * Cari səhifənin hər dildəki DƏQİQ yolu (dil prefiksi olmadan).
+   *
+   * Slug-lar dilə görə fərqlidir (`/az/cars/ultra-luks` ↔ `/en/cars/ultra-luxury`),
+   * ona görə sadə prefiks dəyişimi ("/az/..." → "/en/...") 301 yönləndirmə
+   * yaradır. Detal səhifələri bu xəritəni ötürür və dil düymələri birbaşa
+   * kanonik ünvana gedir — istifadəçi üçün bir addım az, crawler üçün
+   * yönləndirməsiz hreflang cütü.
+   *
+   * Verilməsə (yolu bütün dillərdə eyni olan səhifələr) prefiks dəyişimi işləyir.
+   */
+  alternates?: LocalizedPaths;
 }
 
-export default function Navbar({ dict, lang, contact }: NavbarProps) {
+export default function Navbar({ dict, lang, contact, alternates }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
@@ -41,6 +53,9 @@ export default function Navbar({ dict, lang, contact }: NavbarProps) {
    * Əvvəl bütün linklər ana səhifəyə aparırdı — bu, hreflang cütlərini zəiflədirdi.
    */
   const localeHref = (target: SeoLocale) => {
+    // Səhifə öz yol xəritəsini veribsə birbaşa kanonik ünvana gedirik.
+    if (alternates) return `/${target}${alternates[target] === "/" ? "" : alternates[target]}`;
+
     const segments = (pathname ?? `/${lang}`).split("/").filter(Boolean);
     if (segments.length > 0 && (LOCALES as readonly string[]).includes(segments[0])) {
       segments[0] = target;
