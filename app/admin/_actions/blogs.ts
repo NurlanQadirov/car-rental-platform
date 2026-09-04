@@ -15,10 +15,21 @@ import {
   revalidateSite,
   str,
   type ActionState,
+  type SlugFields,
 } from "@/lib/form";
+import type { IndexNowTarget } from "@/lib/indexnow";
 import { sanitizeHtml } from "@/lib/sanitize";
 
 const LIST_PATH = "/admin/blogs";
+
+/** Məqalə dəyişdikdə IndexNow-a bildirilən səhifələr. */
+function blogTargets(slugs: SlugFields): IndexNowTarget[] {
+  return [
+    "/",
+    "/blog",
+    { az: `/blog/${slugs.slugAz}`, en: `/blog/${slugs.slugEn}`, ru: `/blog/${slugs.slugRu}` },
+  ];
+}
 
 /**
  * Bloq mətni (`content*`) saytda `dangerouslySetInnerHTML` ilə göstərilir.
@@ -131,7 +142,7 @@ export async function createBlog(
 
   await prisma.blog.create({ data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, blogTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
@@ -153,7 +164,7 @@ export async function updateBlog(
 
   await prisma.blog.update({ where: { id }, data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, blogTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
@@ -163,5 +174,5 @@ export async function deleteBlog(id: number) {
   if (!Number.isInteger(id)) return;
 
   await prisma.blog.delete({ where: { id } });
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, ["/", "/blog"]);
 }

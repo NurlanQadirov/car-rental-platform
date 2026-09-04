@@ -89,12 +89,10 @@ export async function categoryMetadata(
       title,
       description,
       path: categoryPath(lang, category.slug),
-      image: cars[0]?.image,
-      imageAlt: cars[0]
-        ? c.carImageAlt(cars[0].model, category.name)
-        : c.heroImageAlt,
+      // `null` = dinamik `opengraph-image.tsx` kartı işlədilir.
+      image: null,
     }),
-    twitter: twitterFor({ title, description, image: cars[0]?.image }),
+    twitter: twitterFor({ title, description, image: null }),
     /*
      * Boş kateqoriya (bazada avtomobili olmayan) indekslənməsin — nazik məzmun
      * siqnalı olardı. Linklər izlənməyə davam edir.

@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Nümunə fayl repoda qalır — real dəyər saxlamır, yeni quraşdırma üçün bələdçidir.
+!.env.example
 
 # prisma sqlite database
 /prisma/*.db

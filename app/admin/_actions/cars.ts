@@ -18,9 +18,20 @@ import {
   revalidateSite,
   str,
   type ActionState,
+  type SlugFields,
 } from "@/lib/form";
+import type { IndexNowTarget } from "@/lib/indexnow";
 
 const LIST_PATH = "/admin/cars";
+
+/** Avtomobil dəyişdikdə IndexNow-a bildirilən səhifələr. */
+function carTargets(slugs: SlugFields): IndexNowTarget[] {
+  return [
+    "/",
+    "/cars",
+    { az: `/cars/${slugs.slugAz}`, en: `/cars/${slugs.slugEn}`, ru: `/cars/${slugs.slugRu}` },
+  ];
+}
 
 /**
  * Bütün mətn sahələri `plainStr` ilə oxunur — bu sahələr saytda düz mətn kimi
@@ -142,7 +153,7 @@ export async function createCar(
 
   await prisma.car.create({ data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, carTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
@@ -164,7 +175,7 @@ export async function updateCar(
 
   await prisma.car.update({ where: { id }, data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, carTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
@@ -174,5 +185,6 @@ export async function deleteCar(id: number) {
   if (!Number.isInteger(id)) return;
 
   await prisma.car.delete({ where: { id } });
-  revalidateSite(LIST_PATH);
+  // Silinən səhifənin özü göndərilmir (404 olur) — yalnız siyahılar yenilənir.
+  revalidateSite(LIST_PATH, ["/", "/cars"]);
 }

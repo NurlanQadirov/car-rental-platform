@@ -416,11 +416,21 @@ export async function getCategorySlugParams(): Promise<
  */
 export async function getCarSitemapRows() {
   const rows = await prisma.car.findMany({
-    select: { slugAz: true, slugEn: true, slugRu: true, updatedAt: true },
+    select: {
+      slugAz: true,
+      slugEn: true,
+      slugRu: true,
+      image: true,
+      updatedAt: true,
+    },
     orderBy: [{ order: "asc" }, { id: "asc" }],
   });
 
-  return rows.map((row) => ({ slugs: slugsOf(row), updatedAt: row.updatedAt }));
+  return rows.map((row) => ({
+    slugs: slugsOf(row),
+    image: row.image,
+    updatedAt: row.updatedAt,
+  }));
 }
 
 export async function getBlogSitemapRows() {
@@ -429,6 +439,7 @@ export async function getBlogSitemapRows() {
       slugAz: true,
       slugEn: true,
       slugRu: true,
+      image: true,
       publishedAt: true,
       updatedAt: true,
     },
@@ -437,6 +448,7 @@ export async function getBlogSitemapRows() {
 
   return rows.map((row) => ({
     slugs: slugsOf(row),
+    image: row.image,
     publishedAt: row.publishedAt,
     updatedAt: row.updatedAt,
   }));

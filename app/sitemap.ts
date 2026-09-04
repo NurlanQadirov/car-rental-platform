@@ -9,6 +9,7 @@ import {
 import {
   DEFAULT_LOCALE,
   LOCALES,
+  absoluteUrl,
   categoryPath,
   localizedUrl,
   samePathForAll,
@@ -42,7 +43,22 @@ type Entry = {
   lastModified: Date;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
+  /**
+   * Şəkil sitemap məlumatı — Google Şəkillər səhifə ilə şəkli birbaşa
+   * əlaqələndirsin deyə (`<image:image>` blokları).
+   */
+  images?: string[];
 };
+
+/**
+ * Google-un bir sitemap faylı üçün limiti: 50 000 URL / 50 MB.
+ *
+ * Bu sayta yaxın gələcəkdə çatmır (hazırda ~75 URL). Limitə yaxınlaşdıqda
+ * `generateSitemaps()` ilə bölünmə lazımdır — o zaman `/sitemap.xml`
+ * `/sitemap/0.xml`, `/sitemap/1.xml` şəklinə düşür və `robots.ts` yenilənməlidir.
+ * Aşağıdakı yoxlama həmin anı build zamanı səssizcə keçirməsin deyə var.
+ */
+const SITEMAP_URL_LIMIT = 45_000;
 
 /** Bir qeydi 3 dilli sitemap sətrinə çevirir. */
 function expand(entry: Entry): MetadataRoute.Sitemap {
@@ -58,7 +74,15 @@ function expand(entry: Entry): MetadataRoute.Sitemap {
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
     alternates: { languages },
+    ...(entry.images && entry.images.length > 0
+      ? { images: entry.images.map(absoluteImageUrl) }
+      : {}),
   }));
+}
+
+/** Nisbi şəkil yolunu ("/uploads/a.jpg") mütləq URL-ə çevirir. */
+function absoluteImageUrl(image: string): string {
+  return image.startsWith("http") ? image : absoluteUrl(image);
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -138,6 +162,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: car.updatedAt,
     changeFrequency: "weekly",
     priority: 0.8,
+    images: car.image ? [car.image] : [],
   }));
 
   const blogEntries: Entry[] = blogs.map((blog) => ({
@@ -149,12 +174,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: blog.updatedAt,
     changeFrequency: "monthly",
     priority: 0.6,
+    images: blog.image ? [blog.image] : [],
   }));
 
-  return [
+  const entries = [
     ...staticEntries,
     ...categoryEntries,
     ...carEntries,
     ...blogEntries,
   ].flatMap(expand);
+
+  if (entries.length > SITEMAP_URL_LIMIT) {
+    throw new Error(
+      `Sitemap ${entries.length} URL saxlayır — Google limiti 50 000-dir. ` +
+        `Bölünmə lazımdır: app/sitemap.ts-də generateSitemaps() tətbiq edin və ` +
+        `app/robots.ts-dəki sitemap ünvanını yeniləyin.`
+    );
+  }
+
+  return entries;
 }

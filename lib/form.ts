@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { isValidSlug, slugify } from "@/lib/slug.mjs";
+import { pingIndexNow, type IndexNowTarget } from "@/lib/indexnow";
 import { isSafeHttpUrl, isSafeImageValue, stripTags } from "@/lib/sanitize";
 
 /**
@@ -257,11 +258,25 @@ export async function resolveSlugs(options: {
  * Əks halda admin paneldən əlavə edilən avtomobil səhifədə görünər, amma sitemap-da
  * növbəti build-ə qədər görünməzdi.
  */
-export function revalidateSite(adminPath: string) {
+export function revalidateSite(
+  adminPath: string,
+  /**
+   * Dəyişən ictimai səhifələr — IndexNow ilə Bing/Yandex-ə bildirilir.
+   * Verilməsə yalnız keş yenilənir (bildiriş göndərilmir).
+   */
+  indexNowTargets: IndexNowTarget[] = []
+) {
   revalidatePath(adminPath);
   revalidatePath("/", "layout");
   revalidatePath("/sitemap.xml");
   revalidatePath("/robots.txt");
+
+  /*
+   * Gözlənilmir: IndexNow yalnız sürətləndiricidir, məzmun onsuz da bazadadır
+   * və sitemap-da görünür. Şəbəkə yavaş olsa admin panel gözləməməlidir.
+   * Xətalar `pingIndexNow` daxilində udulur.
+   */
+  if (indexNowTargets.length > 0) void pingIndexNow(indexNowTargets);
 }
 
 /** Siyahı səhifəsinə xəta mesajı ilə qayıtmaq üçün ünvan. */

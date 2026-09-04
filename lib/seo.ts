@@ -198,8 +198,17 @@ type OgInput = {
   description: string;
   /** Dil prefiksi olmadan yol: "/", "/cars", "/blog/2" */
   path: string;
-  /** Şəkil URL-i (verilməsə default OG şəkli). */
-  image?: string;
+  /**
+   * Şəkil URL-i.
+   *  - verilməsə → statik `/og-image.jpg`;
+   *  - `null` → `images` bloku ÜMUMİYYƏTLƏ yazılmır.
+   *
+   * `null` variantı `opengraph-image.tsx` (next/og) marşrutu olan səhifələr
+   * üçündür: metadata obyektində `openGraph.images` varsa, Next fayl əsaslı
+   * dinamik şəkli ƏVƏZ ETMİR, sadəcə ondan imtina edir. Yəni dinamik kartın
+   * işləməsi üçün burada heç nə yazılmamalıdır.
+   */
+  image?: string | null;
   imageAlt?: string;
   type?: "website" | "article";
   article?: {
@@ -219,9 +228,7 @@ type OgInput = {
  * hər səhifədə yenidən verilməlidir. Bu köməkçi məhz onun üçündür.
  */
 export function openGraphFor(locale: SeoLocale, input: OgInput) {
-  const image = input.image ?? OG_IMAGE.url;
-
-  return {
+  const base = {
     type: input.type ?? ("website" as const),
     siteName: SITE_NAME,
     locale: OG_LOCALE[locale],
@@ -229,6 +236,16 @@ export function openGraphFor(locale: SeoLocale, input: OgInput) {
     url: localizedUrl(locale, input.path),
     title: input.title,
     description: input.description,
+    ...(input.article ?? {}),
+  };
+
+  // `null` → dinamik `opengraph-image` marşrutu şəkli özü əlavə edir.
+  if (input.image === null) return base;
+
+  const image = input.image ?? OG_IMAGE.url;
+
+  return {
+    ...base,
     images: [
       {
         url: image,
@@ -238,7 +255,6 @@ export function openGraphFor(locale: SeoLocale, input: OgInput) {
         alt: input.imageAlt ?? input.title,
       },
     ],
-    ...(input.article ?? {}),
   };
 }
 
@@ -246,14 +262,18 @@ export function openGraphFor(locale: SeoLocale, input: OgInput) {
 export function twitterFor(input: {
   title: string;
   description: string;
-  image?: string;
+  /** `null` → şəkil yazılmır (dinamik `twitter-image`/`opengraph-image` işləyir). */
+  image?: string | null;
 }) {
-  return {
+  const base = {
     card: "summary_large_image" as const,
     title: input.title,
     description: input.description,
-    images: [input.image ?? OG_IMAGE.url],
   };
+
+  if (input.image === null) return base;
+
+  return { ...base, images: [input.image ?? OG_IMAGE.url] };
 }
 
 /* --------------------------------- Dil kodları -------------------------------- */

@@ -64,9 +64,14 @@ export async function generateMetadata({ params }: HomeProps): Promise<Metadata>
       title,
       description: c.home.description,
       path: "/",
-      imageAlt: c.heroImageAlt,
+      // `null` = dinamik `opengraph-image.tsx` kartı işlədilir.
+      image: null,
     }),
-    twitter: twitterFor({ title, description: c.home.description }),
+    twitter: twitterFor({
+      title,
+      description: c.home.description,
+      image: null,
+    }),
   };
 }
 

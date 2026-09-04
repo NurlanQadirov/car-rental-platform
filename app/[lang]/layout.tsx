@@ -26,9 +26,23 @@ import {
  * (`app/admin/layout.tsx`).
  */
 
+/**
+ * ŞRİFT ALT DƏSTLƏRİ.
+ *
+ * `latin` tək başına KİFAYƏT ETMİR:
+ *  - Azərbaycan hərfləri (ə ğ ı İ ö ü ç ş) `latin-ext` blokundadır;
+ *  - rus dili `cyrillic` blokunu tələb edir.
+ * Onlarsız brauzer həmin qlifləri ehtiyat şriftdən götürürdü — nəticədə
+ * yanlış qlif rendi və şrift yükləndikdən sonra yerdəyişmə (CLS).
+ *
+ * `display: "swap"` — mətn dərhal görünür (ehtiyat şriftlə), sonra dəyişir.
+ * `adjustFontFallback` (default `true`) ehtiyat şrifti Inter-in metrikasına
+ * uyğunlaşdırır, beləliklə "swap" anındakı sıçrayış minimuma enir.
+ */
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   display: "swap",
+  preload: true,
 });
 
 /** Üç dilin hamısını build zamanı statik generasiya et. */
@@ -40,6 +54,28 @@ export const viewport: Viewport = {
   themeColor: "#020202",
 };
 
+/**
+ * `metadata.verification` bloku — yalnız dolu olan dəyərlərlə.
+ *
+ * `.env`-də:
+ *   GOOGLE_SITE_VERIFICATION=...
+ *   YANDEX_VERIFICATION=...
+ *   BING_SITE_VERIFICATION=...
+ */
+function buildVerification(): Metadata["verification"] | null {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const yandex = process.env.YANDEX_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+
+  const verification: Metadata["verification"] = {
+    ...(google ? { google } : {}),
+    ...(yandex ? { yandex } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+  };
+
+  return Object.keys(verification).length > 0 ? verification : null;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -47,6 +83,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const c = copy(lang);
+  const verification = buildVerification();
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -64,6 +101,12 @@ export async function generateMetadata({
     category: "Car Rental",
     referrer: "origin-when-cross-origin",
     formatDetection: { telephone: true, address: true, email: true },
+    /*
+     * Axtarış konsolu təsdiqləmə meta-ları — dəyər `.env`-dən gəlir.
+     * Boş olduqda `verification` obyekti ümumiyyətlə render olunmur
+     * (boş `content=""` meta teqi yazılmır).
+     */
+    ...(verification ? { verification } : {}),
     openGraph: {
       type: "website",
       siteName: SITE_NAME,

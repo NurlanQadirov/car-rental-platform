@@ -87,8 +87,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: blog.title,
       description,
       path,
-      image: blog.image,
-      imageAlt: c.blogImageAlt(blog.title),
+      // `null` = dinamik `opengraph-image.tsx` kartı işlədilir.
+      image: null,
       article: {
         publishedTime: blog.publishedAt,
         modifiedTime: blog.updatedAt,
@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         tags: [blog.category, ...c.keywords.slice(0, 3)],
       },
     }),
-    twitter: twitterFor({ title: blog.title, description, image: blog.image }),
+    twitter: twitterFor({ title: blog.title, description, image: null }),
   };
 }
 

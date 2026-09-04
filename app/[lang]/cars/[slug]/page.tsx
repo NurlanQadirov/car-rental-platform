@@ -84,10 +84,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description: car.description || description,
       path: `/cars/${car.slug}`,
-      image: car.image,
-      imageAlt: c.carImageAlt(car.model, car.category),
+      // `null` = dinamik `opengraph-image.tsx` kartı işlədilir.
+      image: null,
     }),
-    twitter: twitterFor({ title, description, image: car.image }),
+    twitter: twitterFor({ title, description, image: null }),
     other: {
       // Google Merchant / sosial paylaşım üçün açıq qiymət siqnalı
       "product:price:amount": String(car.price),

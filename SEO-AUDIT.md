@@ -98,6 +98,15 @@ kateqoriya filtrinin sınıq olması).
 |---|---------|--------------|
 | 32 | **Dil dəyişdirici slug-ları bilmirdi.** `Navbar`-dakı `localeHref()` sadəcə URL-in ilk seqmentini əvəzləyirdi (`/az/blog/x` → `/en/blog/x`). Rəqəm ID-ləri ilə bu işləyirdi, amma dilə görə fərqli slug-larla hər dil dəyişimə **əlavə 301 yönləndirmə** yaradırdı (istifadəçi üçün gecikmə, crawler üçün artıq sorğu). Düzəldildi: detal səhifələri `Navbar`-a dəqiq yol xəritəsi ötürür. Nəticə: yoxlanılan təkrarsız daxili link 133 → 79. | `app/components/Navbar.tsx` |
 
+### FAZA 3-də aşkarlanan əlavə problemlər
+
+| # | Problem | Fayl / sübut |
+|---|---------|--------------|
+| 33 | **`next/og` azərbaycan və kiril qliflərini render edə bilmir.** Satori-nin default şrifti (`noto-sans-v27-latin-regular.ttf`) YALNIZ latın əhatəsini saxlayır — `ə ğ ı İ ş` və bütün kiril boş kvadrat kimi çıxırdı. Həll: `public/fonts/` içinə Noto Sans TTF (Regular + Bold, OFL) yazıldı — build şəbəkədən asılı olmur. **Əlavə tapıntı:** Noto Sans manat işarəsini (₼, U+20BC) da saxlamır — OG şəkillərində avtomatik "AZN" yazılır (`ogText()`), saytda ₼ olduğu kimi qalır. | `lib/og.tsx`, `public/fonts/` |
+| 34 | **`generateMetadata`-dakı `openGraph.images` dinamik OG şəklini bloklayır.** Next fayl əsaslı `opengraph-image.tsx` marşrutunu YALNIZ metadata obyektində `images` olmadıqda əlavə edir. Ǝvvəlki kodda `openGraphFor()` həmişə `images` yazırdı, ona görə yeni marşrutlar 404 kimi görünürdü və `og:image` yenə xarici PNG-yə işarə edirdi. Həll: `image: null` variantı. | `lib/seo.ts` |
+| 35 | **Filtr URL-lərini robots.txt-də bloklamaq SƎHV olardı.** Tapşırıq `Disallow: /*?*sort=` tələb edirdi, lakin həmin ünvanlar artıq `noindex, follow` başlığı ilə cavab verir. İkisi birlikdə zərərlidir: robots.txt bloku crawler-in səhifəni çəkməsinə mane olur və `noindex` HİÇ VAXT GÖRÜNMÜR — Google belə URL-ləri məzmunsuz şəkildə yenə indeksləyə bilər. Yalnız `noindex` saxlanıldı, səbəb kodda izah edilib. | `app/robots.ts`, `middleware.ts` |
+| 36 | **Sitemap bölünməsi (`generateSitemaps`) TƎTBİQ EDİLMƎDİ.** Google limiti 50 000 URL-dir; sayt hazırda 75 URL saxlayır. Bölmə `/sitemap.xml`-i `/sitemap/0.xml`-ə çevirir və GSC-yə göndərməni mürəkkəbləşdirir — fayda vermir. Ǝvvəzinə `SITEMAP_URL_LIMIT` yoxlaması əlavə edilib: limitə yaxınlaşanda build AÇIQ XƎTA verir və nə etmək lazım olduğunu yazır. | `app/sitemap.ts` |
+
 ---
 
 ## 4. Mövcud vəziyyət: schema əhatə cədvəli

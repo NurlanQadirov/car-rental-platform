@@ -14,10 +14,25 @@ import {
   revalidateSite,
   withError,
   type ActionState,
+  type SlugFields,
 } from "@/lib/form";
+import { categoryPath } from "@/lib/seo";
+import type { IndexNowTarget } from "@/lib/indexnow";
 import { stripTags } from "@/lib/sanitize";
 
 const LIST_PATH = "/admin/categories";
+
+/** Kateqoriya dəyişdikdə IndexNow-a bildirilən səhifələr. */
+function categoryTargets(slugs: SlugFields): IndexNowTarget[] {
+  return [
+    "/cars",
+    {
+      az: categoryPath("az", slugs.slugAz),
+      en: categoryPath("en", slugs.slugEn),
+      ru: categoryPath("ru", slugs.slugRu),
+    },
+  ];
+}
 
 function readForm(formData: FormData) {
   const name = multiLang(formData, "name");
@@ -90,7 +105,7 @@ export async function createCategory(
 
   await prisma.category.create({ data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, categoryTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
@@ -112,7 +127,7 @@ export async function updateCategory(
 
   await prisma.category.update({ where: { id }, data: { ...data, ...slugs.slugs } });
 
-  revalidateSite(LIST_PATH);
+  revalidateSite(LIST_PATH, categoryTargets(slugs.slugs));
   redirect(LIST_PATH);
 }
 
