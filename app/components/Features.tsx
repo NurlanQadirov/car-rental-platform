@@ -1,58 +1,44 @@
 "use client";
 import { motion } from "framer-motion";
-import { ShieldCheck, Clock, MapPin, Sparkles, Key } from "lucide-react"; // ArrowRight silindi
+import { Key } from "lucide-react";
+import ServiceIcon from "@/app/components/ServiceIcon";
+import type { ServiceView } from "@/lib/queries";
 
 interface FeaturesProps {
   dict: {
     subtitle: string;
     title_part1: string;
     title_part2: string;
-    f1_title: string;
-    f1_desc: string;
-    f2_title: string;
-    f2_desc: string;
-    f3_title: string;
-    f3_desc: string;
-    f4_title: string;
-    f4_desc: string;
-    read_more: string; 
     banner_title: string;
     banner_desc: string;
     banner_btn: string;
   };
+  /**
+   * Xidmətlər bazadan gəlir (`Service` modeli) — kartların mətni və
+   * `Service` JSON-LD sxemi eyni mənbədən qidalanır.
+   */
+  services: ServiceView[];
 }
 
-export default function Features({ dict }: FeaturesProps) {
-  const features = [
-    {
-      icon: ShieldCheck,
-      title: dict.f1_title,
-      description: dict.f1_desc,
-      gradient: "from-blue-500/20 to-purple-500/20",
-      iconColor: "text-blue-400",
-    },
-    {
-      icon: MapPin,
-      title: dict.f2_title,
-      description: dict.f2_desc,
-      gradient: "from-emerald-500/20 to-teal-500/20",
-      iconColor: "text-emerald-400",
-    },
-    {
-      icon: Clock,
-      title: dict.f3_title,
-      description: dict.f3_desc,
-      gradient: "from-orange-500/20 to-red-500/20",
-      iconColor: "text-orange-400",
-    },
-    {
-      icon: Sparkles,
-      title: dict.f4_title,
-      description: dict.f4_desc,
-      gradient: "from-pink-500/20 to-rose-500/20",
-      iconColor: "text-pink-400",
-    },
-  ];
+/**
+ * Kart rəng sxemləri — sırayla təkrarlanır.
+ * Bazadakı xidmət sayı dəyişəndə də görünüş eyni qalsın deyə indeksə görə seçilir.
+ */
+const PALETTE = [
+  { gradient: "from-blue-500/20 to-purple-500/20", iconColor: "text-blue-400" },
+  { gradient: "from-emerald-500/20 to-teal-500/20", iconColor: "text-emerald-400" },
+  { gradient: "from-orange-500/20 to-red-500/20", iconColor: "text-orange-400" },
+  { gradient: "from-pink-500/20 to-rose-500/20", iconColor: "text-pink-400" },
+];
+
+export default function Features({ dict, services }: FeaturesProps) {
+  const features = services.map((service, index) => ({
+    id: service.id,
+    icon: service.icon,
+    title: service.title,
+    description: service.description,
+    ...PALETTE[index % PALETTE.length],
+  }));
 
   return (
     <section className="py-32 bg-[#020202] relative overflow-hidden">
@@ -82,7 +68,7 @@ export default function Features({ dict }: FeaturesProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, idx) => (
             <motion.div
-              key={idx}
+              key={feature.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -93,7 +79,7 @@ export default function Features({ dict }: FeaturesProps) {
                 <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
                 <div className="relative z-10 flex flex-col h-full">
                   <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                    <feature.icon size={28} className={feature.iconColor} />
+                    <ServiceIcon name={feature.icon} size={28} className={feature.iconColor} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-4 group-hover:translate-x-1 transition-transform duration-300">
                     {feature.title}

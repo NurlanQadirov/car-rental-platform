@@ -86,6 +86,12 @@ kateqoriya filtrinin sınıq olması).
 | 29 | **`carProductSchema` sahələri natamamdır:** `vehicleTransmission`, `numberOfDoors`, `bodyType`, `driveWheelConfiguration`, `mileageFromOdometer` yoxdur — **mənbə məlumat da yoxdur**, Prisma `Car` modelində bu sütunlar mövcud deyil. `itemCondition: UsedCondition` icarə üçün mübahisəlidir. `offers.price` sətirdən regexlə çıxarılır (`numeric()`), tipli sahə deyil. Həftəlik/aylıq tarif nə DB-də, nə schema-da var. | `lib/schema.ts:238-330`, `prisma/schema.prisma:31` |
 | 30 | **`not-found.tsx` dil-agnostik deyil** — mətn yalnız Azərbaycanca, `<main>` yoxdur, `/en/...` altında da azərbaycanca 404 göstərir. | `app/[lang]/not-found.tsx` |
 
+### FAZA 1-də aşkarlanan əlavə problem
+
+| # | Problem | Fayl / sübut |
+|---|---------|--------------|
+| 31 | **`/cars` kataloqu JS-siz HTML-də TAM GÖRÜNMÜR — №4-dən də ağır.** `CarsClient` `useSearchParams()` işlədir və `<Suspense>` içindədir; Next.js statik prerender zamanı belə komponent üçün **yalnız fallback-i** (`Loading...`) HTML-ə yazır. Avtomobillərin adı, qiyməti və kateqoriyası HTML-də yalnız RSC payload-ının içində, `self.__next_f.push(...)` skriptində **escape edilmiş JSON** kimi mövcuddur — markup kimi YOX. Yoxlanış: `curl -s localhost:3000/az/cars \| grep -c "Loading..."` → 1, `aria-pressed` düymələri → 0. JavaScript icra etməyən AI crawler-lər (GPTBot, CCBot, PerplexityBot-un bir hissəsi) kataloqu boş görür. **Bu, FAZA 1-də yaranmayıb — köhnə kodda da eyni idi.** Düzgün həll: kart şəbəkəsini server komponentində render etmək, client-ə yalnız filtri (CSS ilə gizlətmə) buraxmaq. **FAZA 5.4-ə saxınılıb**, çünki FAZA 2 (slug + `/cars/kateqoriya/[slug]`) kataloqun marşrut strukturunu onsuz da dəyişəcək — refaktor bir dəfə edilməlidir. | `app/components/CarsClient.tsx` |
+
 ---
 
 ## 4. Mövcud vəziyyət: schema əhatə cədvəli

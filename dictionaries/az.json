@@ -6,7 +6,7 @@
     "blog": "Bloq",
     "contact": "Əlaqə",
     "about": "Haqqımızda",
-    "cta_btn": "Sifariş Et"  
+    "cta_btn": "Sifariş Et"
   },
   "hero": {
     "subtitle": "RentACar Baku",
@@ -40,7 +40,58 @@
     "title_part1": "EXCLUSIVE",
     "title_part2": "FLEET",
     "view_all": "Bütün Avtomobillər",
-    "per_day": "günlük"
+    "per_day": "günlük",
+    "rent_btn": "Kirayələ",
+    "items": [
+      {
+        "id": 1,
+        "name": "Lamborghini Urus",
+        "brand": "Lamborghini",
+        "price": 800,
+        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "305 km/h",
+          "power": "650 at",
+          "seats": "4"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Mercedes G63 AMG",
+        "brand": "Mercedes",
+        "price": 600,
+        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
+        "specs": {
+          "speed": "220 km/h",
+          "power": "585 at",
+          "seats": "5"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Rolls Royce Cullinan",
+        "brand": "Rolls Royce",
+        "price": 1200,
+        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "250 km/h",
+          "power": "563 at",
+          "seats": "4"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Porsche 911 Turbo S",
+        "brand": "Porsche",
+        "price": 900,
+        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "330 km/h",
+          "power": "640 at",
+          "seats": "2"
+        }
+      }
+    ]
   },
   "video_banner": {
     "title_part1": "HİSSLƏRİNİZİ",
@@ -64,29 +115,6 @@
     "banner_desc": "Korporativ müştərilər üçün xüsusi imtiyazlar paketi.",
     "banner_btn": "Paketi İncələ"
   },
-  "testimonials": {
-    "subtitle": "Client Stories",
-    "title_part1": "ETİBARLI",
-    "title_part2": "TƏRƏFDAŞ"
-  },
-  "blog": {
-    "subtitle": "Yeniliklər",
-    "title": "SON MƏQALƏLƏR",
-    "read_all": "Hamısını Oxu"
-  },
-  "faq": {
-    "title": "Tez-tez Verilən Suallar",
-    "desc": "Sizi maraqlandıran sual burada yoxdursa, bizə yazın."
-  },
-  "footer": {
-    "desc": "Bakının ən eksklüziv avtomobil parkı. Səyahətinizi unudulmaz təcrübəyə çevirin.",
-    "company": "Şirkət",
-    "contact": "Əlaqə",
-    "rights": "Bütün hüquqlar qorunur.",
-    "terms": "Qaydalar & Şərtlər",
-    "write_us": "Bizə yazın"
-  },
-  
   "testimonials": {
     "subtitle": "Müştəri Rəyləri",
     "title_part1": "ETİBARLI",
@@ -123,95 +151,54 @@
     "subtitle": "Yeniliklər",
     "title": "SON MƏQALƏLƏR",
     "read_all": "Hamısını Oxu",
-    "items": [
-      {
-        "title": "Bakıda Avtomobil İcarəsi: Nələrə Diqqət Etməli?",
-        "date": "12 Yanvar, 2025",
-        "category": "Məsləhət"
-      },
-      {
-        "title": "Qış Aylarında Qəbələ və Şahdağ Səfəri",
-        "date": "08 Fevral, 2025",
-        "category": "Səyahət"
-      },
-      {
-        "title": "Rolls-Royce Cullinan: Lüksün Yeni Zirvəsi",
-        "date": "15 Mart, 2025",
-        "category": "Avtomobillər"
-      }
-    ]
+    "read_more": "Ətraflı oxu",
+    "read_article": "Oxumağa davam et",
+    "back": "Geri qayıt",
+    "other_posts": "Digər Yazılar",
+    "share": "Paylaşmağı unutmayın",
+    "cta_title": "Avtomobil Lazımdır?",
+    "cta_desc": "Premium avtomobillərimizlə səyahətinizi unudulmaz edin.",
+    "cta_btn": "Kataloqa Keç",
+    "min_read": "dəq oxunuş"
   },
   "faq": {
     "title": "Tez-tez Verilən Suallar",
     "desc": "Sizi maraqlandıran sual burada yoxdursa, bizə yazın.",
     "items": [
-      { "question": "İcarə üçün hansı sənədlər lazımdır?", "answer": "Sadəcə şəxsiyyət vəsiqəsi və sürücülük vəsiqəsi kifayətdir. Xarici vətəndaşlar üçün pasport tələb olunur." },
-      { "question": "Depozit məbləği nə qədərdir?", "answer": "Bizim şirkətdə əksər avtomobillər üçün depozit tələb olunmur. Yalnız Premium sinif avtomobillər üçün simvolik bloklama ola bilər." },
-      { "question": "Avtomobili başqa yerdə təhvil verə bilərəm?", "answer": "Bəli, 'One Way' xidmətimiz mövcuddur. Bakıda götürüb, Qəbələdə və ya hava limanında təhvil verə bilərsiniz." },
-      { "question": "Sığorta nələri qarşılayır?", "answer": "Bütün avtomobillərimiz tam KASKO sığortalıdır. Qəza zamanı (sürücü sərxoş deyilsə) bütün xərclər sığorta tərəfindən qarşılanır." }
-    ]
-  },
-  "popular_cars": {
-    "subtitle": "Showroom",
-    "title_part1": "EXCLUSIVE",
-    "title_part2": "FLEET",
-    "view_all": "Bütün Avtomobillər",
-    "per_day": "günlük",
-    "rent_btn": "Kirayələ",
-    "items": [
       {
-        "id": 1,
-        "name": "Lamborghini Urus",
-        "brand": "Lamborghini",
-        "price": 800,
-        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "305 km/h", "power": "650 at", "seats": "4" }
+        "question": "İcarə üçün hansı sənədlər lazımdır?",
+        "answer": "Sadəcə şəxsiyyət vəsiqəsi və sürücülük vəsiqəsi kifayətdir. Xarici vətəndaşlar üçün pasport tələb olunur."
       },
       {
-        "id": 2,
-        "name": "Mercedes G63 AMG",
-        "brand": "Mercedes",
-        "price": 600,
-        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
-        "specs": { "speed": "220 km/h", "power": "585 at", "seats": "5" }
+        "question": "Depozit məbləği nə qədərdir?",
+        "answer": "Bizim şirkətdə əksər avtomobillər üçün depozit tələb olunmur. Yalnız Premium sinif avtomobillər üçün simvolik bloklama ola bilər."
       },
       {
-        "id": 3,
-        "name": "Rolls Royce Cullinan",
-        "brand": "Rolls Royce",
-        "price": 1200,
-        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "250 km/h", "power": "563 at", "seats": "4" }
+        "question": "Avtomobili başqa yerdə təhvil verə bilərəm?",
+        "answer": "Bəli, 'One Way' xidmətimiz mövcuddur. Bakıda götürüb, Qəbələdə və ya hava limanında təhvil verə bilərsiniz."
       },
       {
-        "id": 4,
-        "name": "Porsche 911 Turbo S",
-        "brand": "Porsche",
-        "price": 900,
-        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "330 km/h", "power": "640 at", "seats": "2" }
+        "question": "Sığorta nələri qarşılayır?",
+        "answer": "Bütün avtomobillərimiz tam KASKO sığortalıdır. Qəza zamanı (sürücü sərxoş deyilsə) bütün xərclər sığorta tərəfindən qarşılanır."
       }
     ]
   },
- "cars_page": {
+  "footer": {
+    "desc": "Bakının ən eksklüziv avtomobil parkı. Səyahətinizi unudulmaz təcrübəyə çevirin.",
+    "company": "Şirkət",
+    "contact": "Əlaqə",
+    "rights": "Bütün hüquqlar qorunur.",
+    "terms": "Qaydalar & Şərtlər",
+    "write_us": "Bizə yazın"
+  },
+  "cars_page": {
     "title": "Avtoparkımız",
     "desc": "Bakının ən geniş premium avtomobil kolleksiyası.",
     "all": "Hamısı",
     "per_day": "gün",
     "rent_btn": "Sifariş Et",
     "not_found": "Axtarışa uyğun avtomobil tapılmadı.",
-    "reset_btn": "Filtrləri təmizlə",
-    "descriptions": {
-      "1": "Güc və statusun simvolu. Bu G-Wagon ilə yolların kralı siz olacaqsınız.",
-      "2": "Adrenalin həvəskarları üçün. 0-dan 100-ə cəmi 2.7 saniyə.",
-      "3": "Biznes görüşünə kostyumla, trasda isə yarışçı kimi.",
-      "4": "Dünyanın ən sürətli SUV-u. İtalyan dizaynı və vəhşi güc.",
-      "5": "Komfortun zirvəsi. Səssiz, yumşaq və əzəmətli.",
-      "6": "Britaniya aristokratiyası və idman ruhu.",
-      "7": "Klassik və modern. Şəhər və yolsuzluq üçün ideal.",
-      "8": "Texnologiya və rahatlığın ən son nöqtəsi.",
-      "9": "Əsl italyan ehtirası. Yarış trekindəki hisslər."
-    }
+    "reset_btn": "Filtrləri təmizlə"
   },
   "car_details": {
     "back": "Geri Qayıt",
@@ -223,16 +210,8 @@
     "available": "Mövcuddur",
     "no_deposit": "Depozit yoxdur",
     "order_whatsapp": "WhatsApp İlə Sifariş Et",
-    "order_desc": "Sifariş üçün sadəcə düyməyə basın, menecer cavab verəcək."
-  },
-  "cars_page": {
-    "title": "Avtoparkımız",
-    "desc": "Bakının ən geniş premium avtomobil kolleksiyası.",
-    "all": "Hamısı",
-    "per_day": "gün",
-    "rent_btn": "Sifariş Et",
-    "not_found": "Axtarışa uyğun avtomobil tapılmadı.",
-    "reset_btn": "Filtrləri təmizlə"
+    "order_desc": "Sifariş üçün sadəcə düyməyə basın, menecer cavab verəcək.",
+    "per_day": "gün"
   },
   "contact_page": {
     "title": "Bizimlə Əlaqə",

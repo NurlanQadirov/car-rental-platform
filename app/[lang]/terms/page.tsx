@@ -1,7 +1,22 @@
+import type { Metadata } from "next";
+
 import { getDictionary } from "@/get-dictionary";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import JsonLd from "@/app/components/JsonLd";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+import { getSiteContact } from "@/lib/queries";
+import {
+  alternatesFor,
+  copy,
+  openGraphFor,
+  twitterFor,
+  type SeoLocale,
+} from "@/lib/seo";
 
+
+/** ISR — bax `app/[lang]/page.tsx`-dəki izah. */
+export const revalidate = 3600;
 
 interface TermsDict {
   title: string;
@@ -25,21 +40,60 @@ interface TermsDict {
 
 interface TermsPageProps {
   params: Promise<{
-    lang: "az" | "en" | "ru";
+    lang: SeoLocale;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: TermsPageProps): Promise<Metadata> {
+  const { lang } = await params;
+  const c = copy(lang);
+
+  return {
+    title: c.terms.title,
+    description: c.terms.description,
+    alternates: alternatesFor(lang, "/terms"),
+    openGraph: openGraphFor(lang, {
+      title: c.terms.title,
+      description: c.terms.description,
+      path: "/terms",
+    }),
+    twitter: twitterFor({
+      title: c.terms.title,
+      description: c.terms.description,
+    }),
+  };
 }
 
 export default async function TermsPage({ params }: TermsPageProps) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  
+  const c = copy(lang);
+  const contact = await getSiteContact(lang);
 
   const terms = dict.terms_page as TermsDict;
 
   return (
     <main className="bg-[#020202] min-h-screen">
-      
-      <Navbar dict={dict.navbar} lang={lang} />
+      <JsonLd
+        id="ld-terms"
+        data={graph(
+          webPageSchema({
+            locale: lang,
+            path: "/terms",
+            name: c.terms.title,
+            description: c.terms.description,
+            hasBreadcrumb: true,
+          }),
+          breadcrumbSchema(lang, [
+            { name: c.breadcrumb.home, path: "/" },
+            { name: c.breadcrumb.terms, path: "/terms" },
+          ])
+        )}
+      />
+
+      <Navbar dict={dict.navbar} lang={lang} contact={contact} />
       
       <div className="pt-40 pb-24 container mx-auto px-4 max-w-4xl">
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-12 border-b border-white/10 pb-8">
@@ -85,8 +139,8 @@ export default async function TermsPage({ params }: TermsPageProps) {
         </div>
       </div>
 
-    
-      <Footer dict={dict.footer} />
+
+      <Footer dict={dict.footer} lang={lang} contact={contact} />
     </main>
   );
 }

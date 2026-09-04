@@ -1,5 +1,5 @@
 {
- "navbar": {
+  "navbar": {
     "home": "Home",
     "cars": "Cars",
     "services": "Services",
@@ -40,7 +40,58 @@
     "title_part1": "EXCLUSIVE",
     "title_part2": "FLEET",
     "view_all": "View All Cars",
-    "per_day": "per day"
+    "per_day": "per day",
+    "rent_btn": "Rent",
+    "items": [
+      {
+        "id": 1,
+        "name": "Lamborghini Urus",
+        "brand": "Lamborghini",
+        "price": 800,
+        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "305 km/h",
+          "power": "650 hp",
+          "seats": "4"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Mercedes G63 AMG",
+        "brand": "Mercedes",
+        "price": 600,
+        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
+        "specs": {
+          "speed": "220 km/h",
+          "power": "585 hp",
+          "seats": "5"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Rolls Royce Cullinan",
+        "brand": "Rolls Royce",
+        "price": 1200,
+        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "250 km/h",
+          "power": "563 hp",
+          "seats": "4"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Porsche 911 Turbo S",
+        "brand": "Porsche",
+        "price": 900,
+        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
+        "specs": {
+          "speed": "330 km/h",
+          "power": "640 hp",
+          "seats": "2"
+        }
+      }
+    ]
   },
   "video_banner": {
     "title_part1": "IGNITE",
@@ -67,16 +118,70 @@
   "testimonials": {
     "subtitle": "Client Stories",
     "title_part1": "TRUSTED",
-    "title_part2": "PARTNER"
+    "title_part2": "PARTNER",
+    "items": [
+      {
+        "name": "Orkhan Mammadov",
+        "role": "CEO",
+        "text": "The G-Wagon order was delivered right on time. The service level is the best I've seen in Baku."
+      },
+      {
+        "name": "Leyla Aliyeva",
+        "role": "Architect",
+        "text": "The Porsche 911 was my dream car. Cleanliness and condition were ideal. Thanks!"
+      },
+      {
+        "name": "Farid Hasanov",
+        "role": "Bank Manager",
+        "text": "Documentation took only 10 minutes. No deposit requirement is a huge advantage."
+      },
+      {
+        "name": "Murad Valiyev",
+        "role": "Hotel Manager",
+        "text": "I ordered an S-Class for my guests. The driver was very professional."
+      },
+      {
+        "name": "Aysel Karimova",
+        "role": "Tourist",
+        "text": "They met me at the airport and handed over the car. Very convenient service."
+      }
+    ]
   },
   "blog": {
     "subtitle": "Latest News",
     "title": "RECENT ARTICLES",
-    "read_all": "Read All"
+    "read_all": "Read All",
+    "read_more": "Read more",
+    "read_article": "Continue reading",
+    "back": "Go back",
+    "other_posts": "Other Posts",
+    "share": "Don't forget to share",
+    "cta_title": "Need a Car?",
+    "cta_desc": "Make your trip unforgettable with our premium cars.",
+    "cta_btn": "View Catalog",
+    "min_read": "min read"
   },
   "faq": {
     "title": "Frequently Asked Questions",
-    "desc": "If you don't find your question here, write to us."
+    "desc": "If you don't find your question here, write to us.",
+    "items": [
+      {
+        "question": "What documents are required for rental?",
+        "answer": "Just an ID card and a driving license are sufficient. Passport is required for foreign citizens."
+      },
+      {
+        "question": "How much is the deposit?",
+        "answer": "We do not require a deposit for most cars. A symbolic block may apply only for Premium class cars."
+      },
+      {
+        "question": "Can I return the car at a different location?",
+        "answer": "Yes, we have a 'One Way' service. You can pick it up in Baku and drop it off in Gabala or at the airport."
+      },
+      {
+        "question": "What does the insurance cover?",
+        "answer": "All our cars have full CASCO insurance. In case of an accident (if the driver is not drunk), all costs are covered by insurance."
+      }
+    ]
   },
   "footer": {
     "desc": "Baku's most exclusive car fleet. Turn your journey into an unforgettable experience.",
@@ -86,176 +191,6 @@
     "terms": "Terms & Conditions",
     "write_us": "Write to us"
   },
-  "testimonials": {
-    "subtitle": "Client Stories",
-    "title_part1": "TRUSTED",
-    "title_part2": "PARTNER",
-    "items": [
-      {
-        "name": "Orkhan Mammadov",
-        "role": "CEO",
-        "text": "The G-Wagon order was delivered right on time. The service level is the best I've seen in Baku."
-      },
-      {
-        "name": "Leyla Aliyeva",
-        "role": "Architect",
-        "text": "The Porsche 911 was my dream car. Cleanliness and condition were ideal. Thanks!"
-      },
-      {
-        "name": "Farid Hasanov",
-        "role": "Bank Manager",
-        "text": "Documentation took only 10 minutes. No deposit requirement is a huge advantage."
-      },
-      {
-        "name": "Murad Valiyev",
-        "role": "Hotel Manager",
-        "text": "I ordered an S-Class for my guests. The driver was very professional."
-      },
-      {
-        "name": "Aysel Karimova",
-        "role": "Tourist",
-        "text": "They met me at the airport and handed over the car. Very convenient service."
-      }
-    ]
-  },
-  "blog": {
-    "subtitle": "Latest News",
-    "title": "RECENT ARTICLES",
-    "read_all": "Read All",
-    "items": [
-      {
-        "title": "Car Rental in Baku: What to Look For?",
-        "date": "January 12, 2025",
-        "category": "Tips"
-      },
-      {
-        "title": "Trip to Gabala and Shahdag in Winter",
-        "date": "February 08, 2025",
-        "category": "Travel"
-      },
-      {
-        "title": "Rolls-Royce Cullinan: The New Peak of Luxury",
-        "date": "March 15, 2025",
-        "category": "Cars"
-      }
-    ]
-  },
-  "faq": {
-    "title": "Frequently Asked Questions",
-    "desc": "If you don't find your question here, write to us.",
-    "items": [
-      { "question": "What documents are required for rental?", "answer": "Just an ID card and a driving license are sufficient. Passport is required for foreign citizens." },
-      { "question": "How much is the deposit?", "answer": "We do not require a deposit for most cars. A symbolic block may apply only for Premium class cars." },
-      { "question": "Can I return the car at a different location?", "answer": "Yes, we have a 'One Way' service. You can pick it up in Baku and drop it off in Gabala or at the airport." },
-      { "question": "What does the insurance cover?", "answer": "All our cars have full CASCO insurance. In case of an accident (if the driver is not drunk), all costs are covered by insurance." }
-    ]
-  },
-  "popular_cars": {
-    "subtitle": "Showroom",
-    "title_part1": "EXCLUSIVE",
-    "title_part2": "FLEET",
-    "view_all": "View All Cars",
-    "per_day": "per day",
-    "rent_btn": "Rent",
-    "items": [
-      {
-        "id": 1,
-        "name": "Lamborghini Urus",
-        "brand": "Lamborghini",
-        "price": 800,
-        "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "305 km/h", "power": "650 hp", "seats": "4" }
-      },
-      {
-        "id": 2,
-        "name": "Mercedes G63 AMG",
-        "brand": "Mercedes",
-        "price": 600,
-        "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=2000&auto=format&fit=crop",
-        "specs": { "speed": "220 km/h", "power": "585 hp", "seats": "5" }
-      },
-      {
-        "id": 3,
-        "name": "Rolls Royce Cullinan",
-        "brand": "Rolls Royce",
-        "price": 1200,
-        "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "250 km/h", "power": "563 hp", "seats": "4" }
-      },
-      {
-        "id": 4,
-        "name": "Porsche 911 Turbo S",
-        "brand": "Porsche",
-        "price": 900,
-        "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=2070&auto=format&fit=crop",
-        "specs": { "speed": "330 km/h", "power": "640 hp", "seats": "2" }
-      }
-    ]
-  },
-  "testimonials": {
-    "subtitle": "Client Stories",
-    "title_part1": "TRUSTED",
-    "title_part2": "PARTNER",
-    "items": [
-      {
-        "name": "Orkhan Mammadov",
-        "role": "CEO",
-        "text": "The G-Wagon order was delivered right on time. The service level is the best I've seen in Baku."
-      },
-      {
-        "name": "Leyla Aliyeva",
-        "role": "Architect",
-        "text": "The Porsche 911 was my dream car. Cleanliness and condition were ideal. Thanks!"
-      },
-      {
-        "name": "Farid Hasanov",
-        "role": "Bank Manager",
-        "text": "Documentation took only 10 minutes. No deposit requirement is a huge advantage."
-      },
-      {
-        "name": "Murad Valiyev",
-        "role": "Hotel Manager",
-        "text": "I ordered an S-Class for my guests. The driver was very professional."
-      },
-      {
-        "name": "Aysel Karimova",
-        "role": "Tourist",
-        "text": "They met me at the airport and handed over the car. Very convenient service."
-      }
-    ]
-  },
-  "blog": {
-    "subtitle": "Latest News",
-    "title": "RECENT ARTICLES",
-    "read_all": "Read All",
-    "items": [
-      {
-        "title": "Car Rental in Baku: What to Look For?",
-        "date": "January 12, 2025",
-        "category": "Tips"
-      },
-      {
-        "title": "Trip to Gabala and Shahdag in Winter",
-        "date": "February 08, 2025",
-        "category": "Travel"
-      },
-      {
-        "title": "Rolls-Royce Cullinan: The New Peak of Luxury",
-        "date": "March 15, 2025",
-        "category": "Cars"
-      }
-    ]
-  },
-  "faq": {
-    "title": "Frequently Asked Questions",
-    "desc": "If you don't find your question here, write to us.",
-    "items": [
-      { "question": "What documents are required for rental?", "answer": "Just an ID card and a driving license are sufficient. Passport is required for foreign citizens." },
-      { "question": "How much is the deposit?", "answer": "We do not require a deposit for most cars. A symbolic block may apply only for Premium class cars." },
-      { "question": "Can I return the car at a different location?", "answer": "Yes, we have a 'One Way' service. You can pick it up in Baku and drop it off in Gabala or at the airport." },
-      { "question": "What does the insurance cover?", "answer": "All our cars have full CASCO insurance. In case of an accident (if the driver is not drunk), all costs are covered by insurance." }
-    ]
-  },
   "cars_page": {
     "title": "Our Fleet",
     "desc": "Baku's largest premium car collection.",
@@ -263,18 +198,7 @@
     "per_day": "day",
     "rent_btn": "Rent Now",
     "not_found": "No cars found matching your search.",
-    "reset_btn": "Clear Filters",
-    "descriptions": {
-      "1": "Symbol of power and status. Be the king of the road.",
-      "2": "For adrenaline lovers. 0 to 100 in just 2.7 seconds.",
-      "3": "Suit up for business, race on the track.",
-      "4": "The world's fastest SUV. Italian design and raw power.",
-      "5": "The pinnacle of comfort. Silent, soft, and majestic.",
-      "6": "British aristocracy meets sporting spirit.",
-      "7": "Classic and modern. Perfect for city and off-road.",
-      "8": "The ultimate point of technology and comfort.",
-      "9": "True Italian passion. Racetrack feelings on the road."
-    }
+    "reset_btn": "Clear Filters"
   },
   "contact_page": {
     "title": "Contact Us",
@@ -328,6 +252,7 @@
     "available": "Available",
     "no_deposit": "No Deposit",
     "order_whatsapp": "Order via WhatsApp",
-    "order_desc": "Just click the button to order, our manager will respond."
+    "order_desc": "Just click the button to order, our manager will respond.",
+    "per_day": "day"
   }
 }

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
+import { copy, type SeoLocale } from "@/lib/seo";
+import type { CategoryView } from "@/lib/queries";
 
 interface SearchFilterProps {
   dict: {
@@ -15,10 +17,21 @@ interface SearchFilterProps {
     any_budget: string;
     btn: string;
   };
+  lang?: SeoLocale;
+  /** Bazadakı avtomobillərin markaları (təkrarsız). */
+  brands: string[];
+  /** Bazadakı kateqoriyalar — seçilmiş dildə. */
+  categories: CategoryView[];
 }
 
-export default function SearchFilter({ dict }: SearchFilterProps) {
+export default function SearchFilter({
+  dict,
+  lang = "az",
+  brands,
+  categories,
+}: SearchFilterProps) {
   const router = useRouter();
+  const c = copy(lang);
   const [brand, setBrand] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
@@ -29,7 +42,8 @@ export default function SearchFilter({ dict }: SearchFilterProps) {
     if (category && category !== dict.all_categories) params.append("category", category);
     if (price && price !== dict.any_budget) params.append("price", price);
 
-    router.push(`/cars?${params.toString()}`);
+    // Dil prefiksi ilə — əks halda middleware əlavə bir yönləndirmə edir.
+    router.push(`/${lang}/cars?${params.toString()}`);
   };
 
   return (
@@ -48,49 +62,53 @@ export default function SearchFilter({ dict }: SearchFilterProps) {
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
             
             <div className="w-full relative group">
-              <label className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.brand}</label>
+              <label htmlFor="filter-brand" className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.brand}</label>
               <div className="relative">
-                <select 
+                <select
+                  id="filter-brand"
+                  name="brand"
                   className="w-full bg-[#111] text-white h-14 pl-6 pr-10 rounded-2xl border border-white/10 appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer hover:border-white/30"
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
                 >
                   <option value="">{dict.all_brands}</option>
-                  <option value="Mercedes">Mercedes-Benz</option>
-                  <option value="Porsche">Porsche</option>
-                  <option value="BMW">BMW</option>
-                  <option value="Rolls-Royce">Rolls-Royce</option>
-                  <option value="Lamborghini">Lamborghini</option>
-                  <option value="Bentley">Bentley</option>
-                  <option value="Range Rover">Range Rover</option>
-                  <option value="Ferrari">Ferrari</option>
+                  {brands.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
                 </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
+                <ChevronDown aria-hidden="true" className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
               </div>
             </div>
 
             <div className="w-full relative group">
-              <label className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.category}</label>
+              <label htmlFor="filter-category" className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.category}</label>
               <div className="relative">
-                <select 
+                <select
+                  id="filter-category"
+                  name="category"
                   className="w-full bg-[#111] text-white h-14 pl-6 pr-10 rounded-2xl border border-white/10 appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer hover:border-white/30"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
                   <option value="">{dict.all_categories}</option>
-                  <option value="SUV">SUV</option>
-                  <option value="SPORT">Sport</option>
-                  <option value="BUSINESS">Business</option>
-                  <option value="LUXURY">Luxury</option>
+                  {categories.map((item) => (
+                    <option key={item.id} value={String(item.id)}>
+                      {item.name}
+                    </option>
+                  ))}
                 </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
+                <ChevronDown aria-hidden="true" className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
               </div>
             </div>
 
             <div className="w-full relative group">
-              <label className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.budget}</label>
+              <label htmlFor="filter-price" className="text-xs text-gray-400 uppercase tracking-wider ml-4 mb-2 block font-bold">{dict.budget}</label>
               <div className="relative">
-                <select 
+                <select
+                  id="filter-price"
+                  name="price"
                   className="w-full bg-[#111] text-white h-14 pl-6 pr-10 rounded-2xl border border-white/10 appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer hover:border-white/30"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
@@ -100,16 +118,18 @@ export default function SearchFilter({ dict }: SearchFilterProps) {
                   <option value="medium">500₼ - 1000₼</option>
                   <option value="high">1000₼ +</option>
                 </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
+                <ChevronDown aria-hidden="true" className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
               </div>
             </div>
 
             <div className="w-full md:w-auto mt-6 md:mt-0">
-               <button 
+               <button
+                 type="button"
                  onClick={handleSearch}
+                 aria-label={c.aria.searchSubmit}
                  className="w-full md:w-auto h-14 px-10 bg-white text-black font-bold rounded-2xl hover:bg-primary transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:-translate-y-1"
                >
-                 <Search size={20} />
+                 <Search size={20} aria-hidden="true" />
                  <span className="relative top-0.5">{dict.btn}</span>
                </button>
             </div>

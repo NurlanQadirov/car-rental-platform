@@ -1,0 +1,165 @@
+// Rent a Car — Admin Panel Data Model
+//
+// Çoxdillilik qaydası: istifadəçiyə görünən HƏR mətn sahəsi 3 sütunda saxlanılır:
+//   <field>Az, <field>En, <field>Ru
+// Saytdakı sabit etiketlər (Email, Telefon, Read more...) burada YOXDUR —
+// onlar `dictionaries/*.json` faylında qalır və admin paneldən dəyişdirilmir.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Kateqoriyalar — SUV, Sport, Business... 3 dildə.
+model Category {
+  id        Int      @id @default(autoincrement())
+  nameAz    String
+  nameEn    String
+  nameRu    String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cars Car[]
+}
+
+/// Avtomobillər
+model Car {
+  id    Int    @id @default(autoincrement())
+  image String @default("")
+
+  // Marka adı — tərcümə olunmur (xüsusi isim), formada yazılır/seçilir.
+  brand String @default("")
+
+  // Model adı 3 dildə (məs: "Mercedes-Benz G63 AMG")
+  modelAz String
+  modelEn String
+  modelRu String
+
+  // Qısa təsvir 3 dildə
+  descAz String @default("")
+  descEn String @default("")
+  descRu String @default("")
+
+  // Texniki göstəricilər
+  maxSpeed String @default("") // Maks. sürət — "240 km/h"
+  power    String @default("") // At gücü — "585 at"
+  seats    Int    @default(4) // Oturacaq sayı
+  fuel     String @default("") // Yanacaq növü
+  engine   String @default("") // Mühərrik
+  year     String @default("") // Buraxılış ili
+
+  // Günlük qiymət (rəqəm)
+  pricePerDay Int @default(0)
+
+  isFeatured Boolean @default(false) // Ana səhifədə "Populyar" bölməsində göstərilsin
+  order      Int     @default(0)
+
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+/// Bloq məqalələri
+model Blog {
+  id    Int    @id @default(autoincrement())
+  image String @default("")
+
+  titleAz String
+  titleEn String
+  titleRu String
+
+  // Qısa təsvir (siyahı kartlarında görünür)
+  excerptAz String @default("")
+  excerptEn String @default("")
+  excerptRu String @default("")
+
+  // Əsas mətn (HTML — admin paneldəki mətn redaktoru ilə yazılır)
+  contentAz String @default("")
+  contentEn String @default("")
+  contentRu String @default("")
+
+  // Məqalə üzərindəki etiket (saytda kartın üstündə görünür)
+  categoryAz String @default("")
+  categoryEn String @default("")
+  categoryRu String @default("")
+
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Xidmətlər
+model Service {
+  id   Int    @id @default(autoincrement())
+  icon String @default("") // Lucide ikon adı (məs: "ShieldCheck") və ya yüklənmiş şəkil yolu
+
+  titleAz String
+  titleEn String
+  titleRu String
+
+  descAz String @default("")
+  descEn String @default("")
+  descRu String @default("")
+
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Tez-tez verilən suallar
+model Faq {
+  id Int @id @default(autoincrement())
+
+  questionAz String
+  questionEn String
+  questionRu String
+
+  answerAz String @default("")
+  answerEn String @default("")
+  answerRu String @default("")
+
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Şirkət məlumatları — TƏK sətir (singleton, id = 1).
+/// "Yeni əlavə et" / "Sil" yoxdur, yalnız redaktə olunur.
+model CompanyInfo {
+  id Int @id @default(1)
+
+  // Haqqımızda rəqəmləri
+  yearsExperience Int @default(0)
+  happyClients    Int @default(0)
+  totalCars       Int @default(0)
+
+  // Əlaqə məlumatları
+  whatsapp String @default("")
+  phone    String @default("")
+  email    String @default("")
+
+  addressAz String @default("")
+  addressEn String @default("")
+  addressRu String @default("")
+
+  // Xəritə linki (Google Maps və s.)
+  mapLink String @default("")
+
+  // Sosial media linkləri
+  facebook  String @default("")
+  instagram String @default("")
+  linkedin  String @default("")
+  tiktok    String @default("")
+  youtube   String @default("")
+
+  updatedAt DateTime @updatedAt
+}

@@ -3,15 +3,26 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gauge, Zap, Armchair } from "lucide-react";
-import { cars } from "@/app/data";
+import { copy, type SeoLocale } from "@/lib/seo";
+import type { CarView } from "@/lib/queries";
 
 interface PopularCarsProps {
-  dict: any;
-  lang: string;
+  dict: {
+    subtitle: string;
+    title_part1: string;
+    title_part2: string;
+    view_all: string;
+    per_day: string;
+    rent_btn?: string;
+  };
+  lang: SeoLocale;
+  /** Bazadan gələn "populyar" avtomobillər (`isFeatured`). */
+  cars: CarView[];
 }
 
-export default function PopularCars({ dict, lang }: PopularCarsProps) {
-  
+export default function PopularCars({ dict, lang, cars }: PopularCarsProps) {
+  const c = copy(lang);
+
   const popularCars = cars.slice(0, 4);
 
   return (
@@ -37,12 +48,13 @@ export default function PopularCars({ dict, lang }: PopularCarsProps) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <Link 
+            <Link
               href={`/${lang}/cars`}
+              aria-label={c.cars.title}
               className="group flex items-center gap-3 text-white hover:text-primary transition-colors pb-2 border-b border-white/10 hover:border-primary"
             >
               <span className="text-sm font-bold uppercase tracking-wider">{dict.view_all}</span>
-              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+              <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-2 transition-transform" />
             </Link>
           </motion.div>
         </div>
@@ -58,7 +70,7 @@ export default function PopularCars({ dict, lang }: PopularCarsProps) {
               transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <Link href={`/${lang}/cars/${car.id}`} className="block h-full">
+              <Link href={`/${lang}/cars/${car.id}`} aria-label={c.aria.carLink(car.model)} className="block h-full">
                 <div className="relative h-full bg-[#0E0E0E] rounded-2xl overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.7)] border border-white/5 group-hover:border-primary/30 flex flex-col">
                   
                   {/* Şəkil */}
@@ -67,8 +79,9 @@ export default function PopularCars({ dict, lang }: PopularCarsProps) {
                     
                     <Image
                       src={car.image}
-                      alt={car.name}
+                      alt={c.carImageAlt(car.model, car.category)}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-110 z-10"
                     />
                     
@@ -85,30 +98,31 @@ export default function PopularCars({ dict, lang }: PopularCarsProps) {
                         {car.brand}
                       </span>
                       <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors duration-300 truncate">
-                        {car.name}
+                        {car.model}
                       </h3>
                     </div>
 
                     <div className="flex items-center justify-between border-t border-white/5 pt-4 mb-6">
                       <div className="flex items-center gap-2">
-                        <Gauge size={16} className="text-gray-500" />
+                        <Gauge size={16} aria-hidden="true" className="text-gray-500" />
                         <span className="text-xs text-gray-300 font-medium">{car.specs.speed}</span>
                       </div>
                       <div className="w-[1px] h-4 bg-white/10" />
                       <div className="flex items-center gap-2">
-                        <Zap size={16} className="text-gray-500" />
+                        <Zap size={16} aria-hidden="true" className="text-gray-500" />
                         <span className="text-xs text-gray-300 font-medium">{car.specs.power}</span>
                       </div>
                       <div className="w-[1px] h-4 bg-white/10" />
                       <div className="flex items-center gap-2">
-                        <Armchair size={16} className="text-gray-500" />
+                        <Armchair size={16} aria-hidden="true" className="text-gray-500" />
                         <span className="text-xs text-gray-300 font-medium">{car.specs.seats}</span>
                       </div>
                     </div>
 
-                    <button className="w-full py-3.5 rounded-xl bg-white/5 border border-white/5 text-white text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 group-hover:bg-primary/10 group-hover:border-primary/50 group-hover:text-white">
-                      {dict.rent_btn || "Kirayələ"} <ArrowRight size={16} className="text-primary group-hover:translate-x-1 transition-transform" />
-                    </button>
+                    {/* Kart özü <a>-dır — içəridə <button> yerinə <span> (etibarlı HTML). */}
+                    <span className="w-full py-3.5 rounded-xl bg-white/5 border border-white/5 text-white text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 group-hover:bg-primary/10 group-hover:border-primary/50 group-hover:text-white">
+                      {dict.rent_btn || "Kirayələ"} <ArrowRight size={16} aria-hidden="true" className="text-primary group-hover:translate-x-1 transition-transform" />
+                    </span>
                   </div>
                 </div>
               </Link>

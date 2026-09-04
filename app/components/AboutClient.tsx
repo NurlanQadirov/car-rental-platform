@@ -1,12 +1,38 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { copy, type SeoLocale } from "@/lib/seo";
 
 interface AboutClientProps {
-  dict: any;
+  dict: {
+    title: string;
+    subtitle: string;
+    desc1: string;
+    desc2: string;
+    stat1: string;
+    stat2: string;
+    stat3: string;
+  };
+  lang?: SeoLocale;
+  /**
+   * Rəqəmlər admin paneldəki `CompanyInfo` sətrindən gəlir — kodda hardcode
+   * edilmiş "5+ / 1000+ / 50+" dəyərləri əvəz edir. Müştəri real rəqəmləri
+   * admin paneldən yazır, kod dəyişmir.
+   */
+  stats: {
+    yearsExperience: number;
+    happyClients: number;
+    totalCars: number;
+  };
 }
 
-export default function AboutClient({ dict }: AboutClientProps) {
+export default function AboutClient({
+  dict,
+  lang = "az",
+  stats,
+}: AboutClientProps) {
+  const c = copy(lang);
+
   return (
     <div className="pt-32 pb-24 container mx-auto px-4">
       <div className="text-center max-w-3xl mx-auto mb-20">
@@ -25,9 +51,9 @@ export default function AboutClient({ dict }: AboutClientProps) {
       {/* Statistika */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
         {[
-          { num: "5+", label: dict.stat1 },
-          { num: "1000+", label: dict.stat2 },
-          { num: "50+", label: dict.stat3 },
+          { num: `${stats.yearsExperience}+`, label: dict.stat1 },
+          { num: `${stats.happyClients}+`, label: dict.stat2 },
+          { num: `${stats.totalCars}+`, label: dict.stat3 },
         ].map((item, i) => (
           <div key={i} className="bg-[#080808] p-10 rounded-3xl border border-white/5 text-center">
             <div className="text-5xl font-bold text-white mb-2">{item.num}</div>
@@ -38,10 +64,11 @@ export default function AboutClient({ dict }: AboutClientProps) {
 
       {/* Şəkil */}
       <div className="relative h-[400px] rounded-3xl overflow-hidden border border-white/10">
-        <Image 
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2070&auto=format&fit=crop" 
-          alt="About Us" 
-          fill 
+        <Image
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2070&auto=format&fit=crop"
+          alt={c.aboutImageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, 1280px"
           className="object-cover opacity-60 hover:opacity-100 transition-opacity duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />

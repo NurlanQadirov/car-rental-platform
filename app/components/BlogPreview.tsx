@@ -3,15 +3,24 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
-import { blogs } from "@/app/data"; 
+import { copy, type SeoLocale } from "@/lib/seo";
+import type { BlogListItem } from "@/lib/queries";
 
 interface BlogPreviewProps {
-  dict: any;
-  lang?: string;
+  dict: {
+    subtitle: string;
+    title: string;
+    read_all: string;
+    read_more: string;
+  };
+  lang?: SeoLocale;
+  /** Bazadan gələn ən yeni məqalələr. */
+  blogs: BlogListItem[];
 }
 
-export default function BlogPreview({ dict, lang = "az" }: BlogPreviewProps) {
- 
+export default function BlogPreview({ dict, lang = "az", blogs }: BlogPreviewProps) {
+  const c = copy(lang);
+
   const recentBlogs = blogs.slice(0, 3);
 
   return (
@@ -37,12 +46,13 @@ export default function BlogPreview({ dict, lang = "az" }: BlogPreviewProps) {
             viewport={{ once: true }}
           >
             {/* Hamısını Oxu Düyməsi */}
-            <Link 
+            <Link
               href={`/${lang}/blog`}
+              aria-label={c.blog.title}
               className="group flex items-center gap-3 text-white hover:text-primary transition-colors pb-2 border-b border-white/10 hover:border-primary"
             >
               <span className="text-sm font-bold uppercase tracking-wider">{dict.read_all}</span>
-              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+              <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-2 transition-transform" />
             </Link>
           </motion.div>
         </div>
@@ -57,13 +67,18 @@ export default function BlogPreview({ dict, lang = "az" }: BlogPreviewProps) {
               transition={{ delay: index * 0.1 }}
               className="group cursor-pointer"
             >
-              <Link href={`/${lang}/blog/${blog.id}`} className="block h-full">
+              <Link
+                href={`/${lang}/blog/${blog.id}`}
+                aria-label={c.aria.blogLink(blog.title)}
+                className="block h-full"
+              >
                 {/* Şəkil Hissəsi */}
                 <div className="relative h-[300px] mb-6 rounded-2xl overflow-hidden border border-white/10">
                   <Image
                     src={blog.image}
-                    alt={blog.title[lang as keyof typeof blog.title]}
+                    alt={c.blogImageAlt(blog.title)}
                     fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Qaranlıqlaşdırma effekti */}
@@ -72,24 +87,24 @@ export default function BlogPreview({ dict, lang = "az" }: BlogPreviewProps) {
                   {/* Kateqoriya */}
                   <div className="absolute top-4 left-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
                     <span className="text-xs font-bold text-white uppercase tracking-wider">
-                      {blog.category[lang as keyof typeof blog.category]}
+                      {blog.category}
                     </span>
                   </div>
                 </div>
 
                 {/* Mətn Hissəsi */}
                 <div className="flex items-center gap-3 text-gray-500 text-sm mb-4">
-                  <Calendar size={16} className="text-primary" />
-                  <span>{blog.date[lang as keyof typeof blog.date]}</span>
+                  <Calendar size={16} aria-hidden="true" className="text-primary" />
+                  <time dateTime={blog.publishedAt}>{blog.date}</time>
                 </div>
 
                 <h3 className="text-2xl font-bold text-white mb-4 leading-tight group-hover:text-primary transition-colors line-clamp-2">
-                  {blog.title[lang as keyof typeof blog.title]}
+                  {blog.title}
                 </h3>
 
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-gray-400 group-hover:text-white transition-colors">
-                  {lang === "az" ? "Ətraflı oxu" : lang === "en" ? "Read more" : "Читать далее"} 
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  {dict.read_more}
+                  <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
             </motion.div>
