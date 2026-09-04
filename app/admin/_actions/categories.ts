@@ -1,0 +1,94 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
+import {
+  LIMITS,
+  checkMultiLangLength,
+  checkRange,
+  int,
+  multiLang,
+  requireAllLanguages,
+  revalidateSite,
+  withError,
+  type ActionState,
+} from "@/lib/form";
+import { stripTags } from "@/lib/sanitize";
+
+const LIST_PATH = "/admin/categories";
+
+function readForm(formData: FormData) {
+  const name = multiLang(formData, "name");
+  return {
+    // Kateqoriya adı düz mətn kimi göstərilir — HTML saxlanılmır.
+    nameAz: stripTags(name.nameAz),
+    nameEn: stripTags(name.nameEn),
+    nameRu: stripTags(name.nameRu),
+    order: int(formData, "order"),
+  };
+}
+
+function validate(data: ReturnType<typeof readForm>): string | null {
+  const requiredError = requireAllLanguages(data, "name", "Kateqoriya adı");
+  if (requiredError) return requiredError;
+
+  return (
+    checkMultiLangLength(data, "name", LIMITS.short, "Kateqoriya adı") ??
+    checkRange(data.order, 0, 100_000, "Sıra")
+  );
+}
+
+export async function createCategory(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await requireAdmin();
+
+  const data = readForm(formData);
+  const error = validate(data);
+  if (error) return { error };
+
+  await prisma.category.create({ data });
+
+  revalidateSite(LIST_PATH);
+  redirect(LIST_PATH);
+}
+
+export async function updateCategory(
+  id: number,
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await requireAdmin();
+
+  const data = readForm(formData);
+  const error = validate(data);
+  if (error) return { error };
+
+  if (!Number.isInteger(id)) return { error: "Yanlış sorğu." };
+
+  await prisma.category.update({ where: { id }, data });
+
+  revalidateSite(LIST_PATH);
+  redirect(LIST_PATH);
+}
+
+export async function deleteCategory(id: number) {
+  await requireAdmin();
+
+  if (!Number.isInteger(id)) return;
+
+  const carCount = await prisma.car.count({ where: { categoryId: id } });
+  if (carCount > 0) {
+    redirect(
+      withError(
+        LIST_PATH,
+        `Bu kateqoriya ${carCount} avtomobildə istifadə olunur. Əvvəlcə həmin avtomobilləri dəyişin.`
+      )
+    );
+  }
+
+  await prisma.category.delete({ where: { id } });
+  revalidateSite(LIST_PATH);
+}

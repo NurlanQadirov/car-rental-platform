@@ -2,6 +2,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import { copy, type SeoLocale } from "@/lib/seo";
 
 interface VideoBannerProps {
   dict: {
@@ -9,9 +10,11 @@ interface VideoBannerProps {
     title_part2: string;
     desc: string;
   };
+  lang?: SeoLocale;
 }
 
-export default function VideoBanner({ dict }: VideoBannerProps) {
+export default function VideoBanner({ dict, lang = "az" }: VideoBannerProps) {
+  const c = copy(lang);
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -27,8 +30,8 @@ export default function VideoBanner({ dict }: VideoBannerProps) {
         className="absolute inset-0 w-full h-[130%] -top-[15%] z-0"
       >
         <Image
-          src="/video-bg.jpg" 
-          alt="Luxury Car Interior" 
+          src="/video-bg.jpg"
+          alt={c.videoBannerImageAlt}
           fill={true}
           sizes="100vw"
           loading="lazy" 

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { copy, type SeoLocale } from "@/lib/seo";
 
 interface HeroProps {
   dict: {
@@ -12,17 +13,19 @@ interface HeroProps {
     desc: string;
     button: string;
   };
-  lang: string;
+  lang: SeoLocale;
 }
 
 export default function Hero({ dict, lang }: HeroProps) {
+  const c = copy(lang);
+
   return (
     <section className="relative h-screen w-full overflow-hidden bg-[#020202] flex items-center">
       <div className="absolute top-0 right-0 w-full md:w-[65%] h-full z-0">
         <div className="relative w-full h-full hero-zoom-animation">
           <Image
             src="/hero-bg.jpg"
-            alt="Luxury Car Detail"
+            alt={c.heroImageAlt}
             fill
             priority={true}
             quality={65}
@@ -79,6 +82,7 @@ export default function Hero({ dict, lang }: HeroProps) {
           >
             <Link
               href={`/${lang}/cars`}
+              aria-label={c.cars.title}
               className="
                 bg-white text-black 
                 px-8 py-3 md:px-10 md:py-4 rounded-full font-bold 

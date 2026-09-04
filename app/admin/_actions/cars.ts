@@ -1,0 +1,135 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
+import {
+  LIMITS,
+  bool,
+  checkImageValue,
+  checkLengths,
+  checkMultiLangLength,
+  checkRange,
+  int,
+  multiLang,
+  plainStr,
+  requireAllLanguages,
+  revalidateSite,
+  str,
+  type ActionState,
+} from "@/lib/form";
+
+const LIST_PATH = "/admin/cars";
+
+/**
+ * Bütün mətn sahələri `plainStr` ilə oxunur — bu sahələr saytda düz mətn kimi
+ * göstərilir, ona görə HTML ümumiyyətlə saxlanılmır (saxlanılan XSS qapısı bağlanır).
+ */
+function readForm(formData: FormData) {
+  return {
+    image: str(formData, "image"),
+    ...multiLang(formData, "model"),
+    ...multiLang(formData, "desc"),
+    maxSpeed: plainStr(formData, "maxSpeed"),
+    power: plainStr(formData, "power"),
+    seats: int(formData, "seats", 4),
+    fuel: plainStr(formData, "fuel"),
+    engine: plainStr(formData, "engine"),
+    year: plainStr(formData, "year"),
+    pricePerDay: int(formData, "pricePerDay"),
+    isFeatured: bool(formData, "isFeatured"),
+    order: int(formData, "order"),
+    brand: plainStr(formData, "brand"),
+    categoryId: int(formData, "categoryId"),
+  };
+}
+
+async function validate(data: ReturnType<typeof readForm>): Promise<string | null> {
+  const modelError = requireAllLanguages(data, "model", "Model");
+  if (modelError) return modelError;
+
+  if (!data.brand) return "Marka yazılmalıdır.";
+  if (!data.categoryId) return "Kateqoriya seçilməlidir.";
+  if (!data.image) return "Avtomobilin şəkli əlavə edilməlidir.";
+  if (data.pricePerDay <= 0) return "Günlük qiymət 0-dan böyük olmalıdır.";
+
+  // Uzunluq limitləri
+  const lengthError =
+    checkMultiLangLength(data, "model", LIMITS.short, "Model") ??
+    checkMultiLangLength(data, "desc", LIMITS.medium, "Təsvir") ??
+    checkLengths([
+      [data.brand, LIMITS.short, "Marka"],
+      [data.maxSpeed, LIMITS.short, "Maks. sürət"],
+      [data.power, LIMITS.short, "At gücü"],
+      [data.fuel, LIMITS.short, "Yanacaq"],
+      [data.engine, LIMITS.short, "Mühərrik"],
+      [data.year, LIMITS.short, "İl"],
+      [data.image, LIMITS.medium, "Şəkil"],
+    ]);
+  if (lengthError) return lengthError;
+
+  // Rəqəm aralıqları
+  const rangeError =
+    checkRange(data.seats, 1, 100, "Oturacaq sayı") ??
+    checkRange(data.pricePerDay, 1, 10_000_000, "Günlük qiymət") ??
+    checkRange(data.order, 0, 100_000, "Sıra");
+  if (rangeError) return rangeError;
+
+  // Şəkil dəyəri təhlükəsizdirmi?
+  const imageError = checkImageValue(data.image, "Şəkil");
+  if (imageError) return imageError;
+
+  /*
+   * Kateqoriya həqiqətən mövcuddurmu? Yoxlanmasa Prisma xarici açar xətası
+   * atır və istifadəçi işlənməmiş 500 səhifəsi görür (həm də daxili
+   * strukturu açıqlayan mesajla).
+   */
+  const categoryExists = await prisma.category.count({ where: { id: data.categoryId } });
+  if (categoryExists === 0) return "Seçilmiş kateqoriya mövcud deyil.";
+
+  return null;
+}
+
+export async function createCar(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await requireAdmin();
+
+  const data = readForm(formData);
+  const error = await validate(data);
+  if (error) return { error };
+
+  await prisma.car.create({ data });
+
+  revalidateSite(LIST_PATH);
+  redirect(LIST_PATH);
+}
+
+export async function updateCar(
+  id: number,
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await requireAdmin();
+
+  const data = readForm(formData);
+  const error = await validate(data);
+  if (error) return { error };
+
+  if (!Number.isInteger(id)) return { error: "Yanlış sorğu." };
+
+  await prisma.car.update({ where: { id }, data });
+
+  revalidateSite(LIST_PATH);
+  redirect(LIST_PATH);
+}
+
+export async function deleteCar(id: number) {
+  await requireAdmin();
+
+  if (!Number.isInteger(id)) return;
+
+  await prisma.car.delete({ where: { id } });
+  revalidateSite(LIST_PATH);
+}

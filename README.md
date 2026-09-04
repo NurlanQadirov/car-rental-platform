@@ -38,4 +38,4 @@ yarn dev
 
 Check out the live version here: https://rent-car-demo.vercel.app/az
 
-Designed & Developed by Nurlan Qadirov
+Designed & Developed by Nurlan Qadirov   .
